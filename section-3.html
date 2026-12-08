@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Section 2: Traditional Image Denoising | Multimedia Denoising &amp; Restoration</title>
+  <title>Section 3: AI-Based Image Restoration | Multimedia Denoising &amp; Restoration</title>
   <style>
     :root {
       --primary: #1e3a5f;
@@ -205,8 +205,8 @@
       <div class="nav-links">
         <a href="index.html">Home</a>
         <a href="section-1.html">1. Noise</a>
-        <a href="section-2.html" class="active">2. Traditional Image</a>
-        <a href="section-3.html">3. AI Image</a>
+        <a href="section-2.html">2. Traditional Image</a>
+        <a href="section-3.html" class="active">3. AI Image</a>
         <a href="section-4.html">4. Audio</a>
         <a href="section-5.html">5. Video</a>
         <a href="section-6.html">6. Quality &amp; Apps</a>
@@ -218,232 +218,145 @@
 
   <header>
     <div class="header-inner">
-      <span class="badge">Topic #2 &bull; Section 2 of 6</span>
-      <h1>Traditional Image Denoising</h1>
+      <span class="badge">Topic #2 &bull; Section 3 of 6</span>
+      <h1>AI-Based Image Restoration</h1>
       <div class="meta-bar">
-        <strong>Author:</strong> 張凱傑 (Jason Chang) &nbsp;|&nbsp;
-        <strong>Student ID:</strong> 1140403 &nbsp;|&nbsp;
+        <strong>Author:</strong> 蘇泓謙 (Hung-Chien Su) &nbsp;|&nbsp;
+        <strong>Student ID:</strong> 1140310 &nbsp;|&nbsp;
         <strong>Course:</strong> Introduction to Multimedia Communications
       </div>
     </div>
   </header>
 
   <main>
-    <!-- 1. Overview -->
+    <!-- 1. Overview & Learned Priors -->
     <section class="card">
-      <h2>1. Overview: The Smoothing vs. Detail Trade-off</h2>
+      <h2>1. Overview: Learned Priors Beyond Handcrafted Filters</h2>
       <p>
-        Digital images frequently suffer from noise introduced during sensor acquisition or signal transmission, as categorized in
-        <a href="section-1.html" class="inline-link">Section 1: Multimedia Noise and Degradation</a> (which defines Gaussian, impulse, and sensor noise models that dictate filter selection).
-        Before deep learning became dominant, spatial filtering served as the primary approach to suppress unwanted variations. Traditional image denoising relies on mathematical operations applied across local pixel neighborhoods to estimate the true pixel intensity. However, these classical methods face a fundamental challenge: <strong>balancing noise reduction (smoothing) against edge and texture preservation (detail retention)</strong>. Aggressive smoothing removes noise effectively but blurs sharp object boundaries, whereas conservative filtering preserves edges at the cost of leaving residual grain.
+        While classical spatial filters discussed in
+        <a href="section-2.html" class="inline-link">Section 2: Traditional Image Denoising</a>
+        rely on fixed mathematical rules and local pixel neighborhoods, AI-based image restoration learns data-driven mappings from large collections of clean and degraded images. Convolutional Neural Networks (CNNs) and pretrained restoration models encode <strong>learned priors</strong>&mdash;statistical and structural patterns of natural images (such as smooth surfaces, sharp edges, and recurring textures) inside network weights. For example, residual learning networks like DnCNN estimate the noise component directly and subtract it from the noisy input, enabling a single learned model to handle blind noise levels and generalize across multiple restoration tasks.
       </p>
     </section>
 
-    <!-- 2. Core Traditional Denoising Methods -->
+    <!-- 2. Core Concepts & Pipeline -->
     <section class="card">
-      <h2>2. Core Traditional Denoising Methods</h2>
-      <p>Classical spatial filters can be divided into linear smoothing and non-linear edge-preserving techniques:</p>
+      <h2>2. Denoising vs. Deblurring vs. Super-Resolution</h2>
+      <p>Although image restoration models often share similar encoder-decoder or residual architectures, different degradation types target distinct physical distortions:</p>
       <ul class="method-list">
         <li>
-          <strong>Mean &amp; Gaussian Filtering (Linear Smoothing):</strong> A Mean filter replaces each pixel with the simple average of its surrounding window, while a Gaussian filter assigns higher weights to closer neighbors based on a 2D Gaussian distribution. Both efficiently suppress additive Gaussian noise but blur edges indiscriminately because they ignore intensity differences across boundaries.
+          <strong>Image Denoising:</strong> Removes random sensor, thermal, or transmission noise while preserving existing edges and textures without altering spatial resolution.
         </li>
         <li>
-          <strong>Median Filtering (Non-linear Order-Statistic):</strong> Instead of averaging, the Median filter sorts pixel values within a sliding window and selects the middle value. This makes it uniquely effective against impulse noise (salt-and-pepper noise), removing extreme outlier pixels without smearing sharp edges.
+          <strong>Image Deblurring:</strong> Reverses spatial blur caused by camera shake, subject motion, or out-of-focus optics, recovering sharp edges from smeared intensity distributions.
         </li>
         <li>
-          <strong>Bilateral Filtering (Edge-Preserving):</strong> Proposed by Tomasi and Manduchi (1998), the Bilateral filter combines two weighting functions: spatial closeness and photometric (intensity) similarity. Pixels that are spatially close <em>and</em> similar in brightness receive high weights, smoothing flat regions while halting averaging across high-contrast edges.
+          <strong>Single-Image Super-Resolution (SISR):</strong> Reconstructs a high-resolution image with finer structural details from a low-resolution input, requiring the model to infer plausible high-frequency details that were lost during downsampling.
         </li>
         <li>
-          <strong>Non-Local Means (NLM):</strong> Introduced by Buades et al. (2005), NLM moves beyond local neighborhoods by comparing small image patches across a much larger search window. By averaging pixels whose surrounding patches look structurally similar, NLM preserves fine repeating textures that local filters typically destroy.
+          <strong>Pretrained Models &amp; Learned Priors:</strong> Modern pretrained restoration networks capture rich visual priors during training and can either be applied directly to real-world degradations or plugged into broader restoration pipelines.
         </li>
       </ul>
 
-      <!-- Self-created SVG Diagram -->
+      <!-- Self-created SVG Restoration Pipeline Diagram -->
       <figure>
-        <svg viewBox="0 0 880 350" width="100%" role="img" aria-label="Comparison diagram of Gaussian vs Bilateral 3x3 filter weights across an edge">
-          <rect x="0" y="0" width="880" height="350" rx="8" fill="#ffffff"/>
+        <svg viewBox="0 0 880 265" width="100%" role="img" aria-label="AI-based image restoration pipeline diagram from degraded input to restored output">
+          <rect x="0" y="0" width="880" height="265" rx="8" fill="#ffffff"/>
           <text x="440" y="28" text-anchor="middle" font-size="16" font-weight="bold" fill="#1e3a5f">
-            How Spatial Filters Handle Edges: Gaussian vs. Bilateral Filtering (3&times;3 Kernel)
+            AI-Based Image Restoration Pipeline (Learned Priors &amp; Task Adaptation)
           </text>
 
-          <!-- Left Panel: Gaussian -->
-          <rect x="20" y="45" width="405" height="290" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
-          <text x="222" y="70" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e293b">
-            A. Gaussian Filter (Spatial Distance Only)
-          </text>
+          <!-- Box 1: Degraded Input -->
+          <rect x="24" y="62" width="175" height="115" rx="8" fill="#fef2f2" stroke="#f87171" stroke-width="1.5"/>
+          <text x="111" y="88" text-anchor="middle" font-size="13" font-weight="bold" fill="#991b1b">1. Degraded Input</text>
+          <text x="111" y="112" text-anchor="middle" font-size="11" fill="#7f1d1d">&bull; Sensor / Gaussian noise</text>
+          <text x="111" y="130" text-anchor="middle" font-size="11" fill="#7f1d1d">&bull; Motion / focus blur</text>
+          <text x="111" y="148" text-anchor="middle" font-size="11" fill="#7f1d1d">&bull; Low-res downsampling</text>
 
-          <!-- Input Patch Left -->
-          <text x="115" y="92" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#475569">Input Patch (Edge)</text>
-          <g transform="translate(55, 100)">
-            <!-- Col 1 & 2 Dark (20), Col 3 Bright (220) -->
-            <rect x="0" y="0" width="40" height="34" fill="#334155" stroke="#94a3b8"/><text x="20" y="21" text-anchor="middle" fill="#fff" font-size="11">20</text>
-            <rect x="40" y="0" width="40" height="34" fill="#334155" stroke="#94a3b8"/><text x="60" y="21" text-anchor="middle" fill="#fff" font-size="11">20</text>
-            <rect x="80" y="0" width="40" height="34" fill="#f1f5f9" stroke="#94a3b8"/><text x="100" y="21" text-anchor="middle" fill="#0f172a" font-size="11">220</text>
+          <!-- Arrow 1 -->
+          <line x1="199" y1="120" x2="242" y2="120" stroke="#475569" stroke-width="2"/>
+          <polygon points="242,115 252,120 242,125" fill="#475569"/>
 
-            <rect x="0" y="34" width="40" height="34" fill="#334155" stroke="#94a3b8"/><text x="20" y="55" text-anchor="middle" fill="#fff" font-size="11">20</text>
-            <rect x="40" y="34" width="40" height="34" fill="#1e293b" stroke="#ef4444" stroke-width="2.5"/><text x="60" y="55" text-anchor="middle" fill="#fca5a5" font-weight="bold" font-size="11">20*</text>
-            <rect x="80" y="34" width="40" height="34" fill="#f1f5f9" stroke="#94a3b8"/><text x="100" y="55" text-anchor="middle" fill="#0f172a" font-size="11">220</text>
+          <!-- Box 2: Pretrained AI Backbone -->
+          <rect x="252" y="52" width="215" height="135" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.8"/>
+          <text x="359" y="78" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e3a8a">2. AI Restoration Model</text>
+          <text x="359" y="100" text-anchor="middle" font-size="11" fill="#1e40af">CNN / Pretrained Weights</text>
+          <rect x="270" y="112" width="179" height="60" rx="6" fill="#ffffff" stroke="#93c5fd"/>
+          <text x="359" y="133" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e3a5f">Learned Natural Image Priors</text>
+          <text x="359" y="152" text-anchor="middle" font-size="10.5" fill="#475569">Edge continuity, texture patterns,</text>
+          <text x="359" y="166" text-anchor="middle" font-size="10.5" fill="#475569">&amp; residual / feature prediction</text>
 
-            <rect x="0" y="68" width="40" height="34" fill="#334155" stroke="#94a3b8"/><text x="20" y="89" text-anchor="middle" fill="#fff" font-size="11">20</text>
-            <rect x="40" y="68" width="40" height="34" fill="#334155" stroke="#94a3b8"/><text x="60" y="89" text-anchor="middle" fill="#fff" font-size="11">20</text>
-            <rect x="80" y="68" width="40" height="34" fill="#f1f5f9" stroke="#94a3b8"/><text x="100" y="89" text-anchor="middle" fill="#0f172a" font-size="11">220</text>
-          </g>
-          <text x="115" y="216" text-anchor="middle" font-size="10.5" fill="#dc2626">*Target pixel (Dark side)</text>
+          <!-- Arrow 2 -->
+          <line x1="467" y1="120" x2="510" y2="120" stroke="#475569" stroke-width="2"/>
+          <polygon points="510,115 520,120 510,125" fill="#475569"/>
 
-          <!-- Arrow -->
-          <line x1="185" y1="150" x2="232" y2="150" stroke="#64748b" stroke-width="2"/>
-          <polygon points="232,145 242,150 232,155" fill="#64748b"/>
-          <text x="213" y="138" text-anchor="middle" font-size="10" fill="#475569">Distance</text>
-          <text x="213" y="167" text-anchor="middle" font-size="10" fill="#475569">only</text>
+          <!-- Box 3: Target Restoration -->
+          <rect x="520" y="62" width="165" height="115" rx="8" fill="#fefce8" stroke="#eab308" stroke-width="1.5"/>
+          <text x="602" y="88" text-anchor="middle" font-size="13" font-weight="bold" fill="#854d0e">3. Task Objective</text>
+          <text x="602" y="112" text-anchor="middle" font-size="11" fill="#713f12">Denoising (clean noise)</text>
+          <text x="602" y="130" text-anchor="middle" font-size="11" fill="#713f12">Deblurring (sharp edges)</text>
+          <text x="602" y="148" text-anchor="middle" font-size="11" fill="#713f12">Super-Res (upscale detail)</text>
 
-          <!-- Weights Left -->
-          <text x="315" y="92" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#475569">Kernel Weights</text>
-          <g transform="translate(250, 100)">
-            <rect x="0" y="0" width="43" height="34" fill="#dbeafe" stroke="#93c5fd"/><text x="21.5" y="21" text-anchor="middle" fill="#1e3a8a" font-size="10.5">0.06</text>
-            <rect x="43" y="0" width="43" height="34" fill="#bfdbfe" stroke="#93c5fd"/><text x="64.5" y="21" text-anchor="middle" fill="#1e3a8a" font-size="10.5">0.125</text>
-            <rect x="86" y="0" width="43" height="34" fill="#fee2e2" stroke="#ef4444" stroke-dasharray="3,2"/><text x="107.5" y="21" text-anchor="middle" fill="#b91c1c" font-size="10.5">0.06</text>
+          <!-- Arrow 3 -->
+          <line x1="685" y1="120" x2="725" y2="120" stroke="#475569" stroke-width="2"/>
+          <polygon points="725,115 735,120 725,125" fill="#475569"/>
 
-            <rect x="0" y="34" width="43" height="34" fill="#bfdbfe" stroke="#93c5fd"/><text x="21.5" y="55" text-anchor="middle" fill="#1e3a8a" font-size="10.5">0.125</text>
-            <rect x="43" y="34" width="43" height="34" fill="#93c5fd" stroke="#2563eb"/><text x="64.5" y="55" text-anchor="middle" fill="#1e3a8a" font-weight="bold" font-size="10.5">0.25</text>
-            <rect x="86" y="34" width="43" height="34" fill="#fecaca" stroke="#ef4444" stroke-dasharray="3,2"/><text x="107.5" y="55" text-anchor="middle" fill="#b91c1c" font-weight="bold" font-size="10.5">0.125</text>
+          <!-- Box 4: Restored Output -->
+          <rect x="735" y="62" width="122" height="115" rx="8" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.5"/>
+          <text x="796" y="88" text-anchor="middle" font-size="13" font-weight="bold" fill="#166534">4. Output</text>
+          <text x="796" y="114" text-anchor="middle" font-size="11" fill="#14532d">Restored image</text>
+          <text x="796" y="132" text-anchor="middle" font-size="11" fill="#14532d">with higher</text>
+          <text x="796" y="150" text-anchor="middle" font-size="11" fill="#14532d">clarity &amp; detail</text>
 
-            <rect x="0" y="68" width="43" height="34" fill="#dbeafe" stroke="#93c5fd"/><text x="21.5" y="89" text-anchor="middle" fill="#1e3a8a" font-size="10.5">0.06</text>
-            <rect x="43" y="68" width="43" height="34" fill="#bfdbfe" stroke="#93c5fd"/><text x="64.5" y="89" text-anchor="middle" fill="#1e3a8a" font-size="10.5">0.125</text>
-            <rect x="86" y="68" width="43" height="34" fill="#fee2e2" stroke="#ef4444" stroke-dasharray="3,2"/><text x="107.5" y="89" text-anchor="middle" fill="#b91c1c" font-size="10.5">0.06</text>
-          </g>
-          <text x="315" y="216" text-anchor="middle" font-size="10.5" fill="#b91c1c">Bright pixels still get weight!</text>
-
-          <!-- Result Left -->
-          <rect x="40" y="235" width="365" height="82" rx="6" fill="#fef2f2" stroke="#fca5a5"/>
-          <text x="222" y="258" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#991b1b">
-            Output Target Value: ~70 (Smoothed across edge)
-          </text>
-          <text x="222" y="280" text-anchor="middle" font-size="11.5" fill="#7f1d1d">
-            Result: Blurred Edge &mdash; Bright &amp; dark pixels mix together.
-          </text>
-          <text x="222" y="300" text-anchor="middle" font-size="11" fill="#991b1b">
-            (High noise reduction, low boundary fidelity)
-          </text>
-
-          <!-- Right Panel: Bilateral -->
-          <rect x="455" y="45" width="405" height="290" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
-          <text x="657" y="70" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e293b">
-            B. Bilateral Filter (Distance &times; Intensity Similarity)
-          </text>
-
-          <!-- Input Patch Right -->
-          <text x="550" y="92" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#475569">Same Input Patch</text>
-          <g transform="translate(490, 100)">
-            <rect x="0" y="0" width="40" height="34" fill="#334155" stroke="#94a3b8"/><text x="20" y="21" text-anchor="middle" fill="#fff" font-size="11">20</text>
-            <rect x="40" y="0" width="40" height="34" fill="#334155" stroke="#94a3b8"/><text x="60" y="21" text-anchor="middle" fill="#fff" font-size="11">20</text>
-            <rect x="80" y="0" width="40" height="34" fill="#f1f5f9" stroke="#94a3b8"/><text x="100" y="21" text-anchor="middle" fill="#0f172a" font-size="11">220</text>
-
-            <rect x="0" y="34" width="40" height="34" fill="#334155" stroke="#94a3b8"/><text x="20" y="55" text-anchor="middle" fill="#fff" font-size="11">20</text>
-            <rect x="40" y="34" width="40" height="34" fill="#1e293b" stroke="#ef4444" stroke-width="2.5"/><text x="60" y="55" text-anchor="middle" fill="#fca5a5" font-weight="bold" font-size="11">20*</text>
-            <rect x="80" y="34" width="40" height="34" fill="#f1f5f9" stroke="#94a3b8"/><text x="100" y="55" text-anchor="middle" fill="#0f172a" font-size="11">220</text>
-
-            <rect x="0" y="68" width="40" height="34" fill="#334155" stroke="#94a3b8"/><text x="20" y="89" text-anchor="middle" fill="#fff" font-size="11">20</text>
-            <rect x="40" y="68" width="40" height="34" fill="#334155" stroke="#94a3b8"/><text x="60" y="89" text-anchor="middle" fill="#fff" font-size="11">20</text>
-            <rect x="80" y="68" width="40" height="34" fill="#f1f5f9" stroke="#94a3b8"/><text x="100" y="89" text-anchor="middle" fill="#0f172a" font-size="11">220</text>
-          </g>
-          <text x="550" y="216" text-anchor="middle" font-size="10.5" fill="#0f766e">&Delta;Intensity = 200 across edge</text>
-
-          <!-- Arrow -->
-          <line x1="620" y1="150" x2="667" y2="150" stroke="#64748b" stroke-width="2"/>
-          <polygon points="667,145 677,150 667,155" fill="#64748b"/>
-          <text x="648" y="138" text-anchor="middle" font-size="10" fill="#475569">Edge</text>
-          <text x="648" y="167" text-anchor="middle" font-size="10" fill="#475569">aware</text>
-
-          <!-- Weights Right -->
-          <text x="750" y="92" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#475569">Effective Weights</text>
-          <g transform="translate(685, 100)">
-            <rect x="0" y="0" width="43" height="34" fill="#dcfce7" stroke="#86efac"/><text x="21.5" y="21" text-anchor="middle" fill="#166534" font-size="10.5">0.08</text>
-            <rect x="43" y="0" width="43" height="34" fill="#bbf7d0" stroke="#86efac"/><text x="64.5" y="21" text-anchor="middle" fill="#166534" font-size="10.5">0.17</text>
-            <rect x="86" y="0" width="43" height="34" fill="#e2e8f0" stroke="#94a3b8"/><text x="107.5" y="21" text-anchor="middle" fill="#64748b" font-size="10.5">0.00</text>
-
-            <rect x="0" y="34" width="43" height="34" fill="#bbf7d0" stroke="#86efac"/><text x="21.5" y="55" text-anchor="middle" fill="#166534" font-size="10.5">0.17</text>
-            <rect x="43" y="34" width="43" height="34" fill="#86efac" stroke="#16a34a"/><text x="64.5" y="55" text-anchor="middle" fill="#14532d" font-weight="bold" font-size="10.5">0.33</text>
-            <rect x="86" y="34" width="43" height="34" fill="#e2e8f0" stroke="#94a3b8"/><text x="107.5" y="55" text-anchor="middle" fill="#64748b" font-weight="bold" font-size="10.5">0.00</text>
-
-            <rect x="0" y="68" width="43" height="34" fill="#dcfce7" stroke="#86efac"/><text x="21.5" y="89" text-anchor="middle" fill="#166534" font-size="10.5">0.08</text>
-            <rect x="43" y="68" width="43" height="34" fill="#bbf7d0" stroke="#86efac"/><text x="64.5" y="89" text-anchor="middle" fill="#166534" font-size="10.5">0.17</text>
-            <rect x="86" y="68" width="43" height="34" fill="#e2e8f0" stroke="#94a3b8"/><text x="107.5" y="89" text-anchor="middle" fill="#64748b" font-size="10.5">0.00</text>
-          </g>
-          <text x="750" y="216" text-anchor="middle" font-size="10.5" fill="#166534">Bright jump blocked (Weight &approx; 0)</text>
-
-          <!-- Result Right -->
-          <rect x="475" y="235" width="365" height="82" rx="6" fill="#f0fdf4" stroke="#86efac"/>
-          <text x="657" y="258" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#166534">
-            Output Target Value: ~20 (Edge intact)
-          </text>
-          <text x="657" y="280" text-anchor="middle" font-size="11.5" fill="#14532d">
-            Result: Sharp Edge Preserved &mdash; Smoothed on dark side only.
-          </text>
-          <text x="657" y="300" text-anchor="middle" font-size="11" fill="#166534">
-            (Balances denoising with structural preservation)
+          <!-- Bottom Bar -->
+          <rect x="24" y="205" width="833" height="40" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/>
+          <text x="440" y="230" text-anchor="middle" font-size="11.5" fill="#334155">
+            Training Phase: Learns parameters from paired/degraded image datasets &rarr; Inference Phase: Applies learned priors to new images.
           </text>
         </svg>
         <figcaption>
-          <strong>Figure 1:</strong> Comparison of 3&times;3 filter kernel weights across a high-contrast edge. Unlike Gaussian filtering, which blurs boundaries by weighting solely on spatial distance, Bilateral filtering preserves sharp edges by suppressing weights across large intensity differences. <em>(Original diagram created by Jason Chang, 2026, based on Tomasi &amp; Manduchi, ICCV 1998.)</em>
+          <strong>Figure 1:</strong> Conceptual workflow of AI-based image restoration across denoising, deblurring, and super-resolution tasks using learned priors. <em>(Original diagram created by Hung-Chien Su, 2026, synthesized from Zhang et al., IEEE TIP 2017 and Zamir et al., CVPR 2022.)</em>
         </figcaption>
       </figure>
     </section>
 
-    <!-- 3. Method Comparison Table -->
+    <!-- 3. Classical vs AI Comparison -->
     <section class="card">
-      <h2>3. Structured Comparison of Classical Denoising Filters</h2>
+      <h2>3. Classical Filtering vs. AI-Based Image Restoration</h2>
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>Method</th>
-              <th>Filter Type</th>
-              <th>Best Noise Type</th>
-              <th>Edge &amp; Detail Retention</th>
-              <th>Computational Cost</th>
-              <th>Key Limitation</th>
+              <th>Dimension</th>
+              <th>Traditional Spatial Filtering</th>
+              <th>AI-Based Image Restoration (CNN / Pretrained)</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td><strong>Mean Filter</strong></td>
-              <td>Linear</td>
-              <td>Uniform / Weak Gaussian</td>
-              <td>Poor (heavy blurring)</td>
-              <td>Very Low</td>
-              <td>Blurs edges and fine textures uniformly</td>
+              <td><strong>Prior Knowledge</strong></td>
+              <td>Handcrafted local rules (e.g., Gaussian weights, patch similarity)</td>
+              <td>Learned priors extracted from training data via neural network weights</td>
             </tr>
             <tr>
-              <td><strong>Gaussian Filter</strong></td>
-              <td>Linear</td>
-              <td>Additive Gaussian</td>
-              <td>Low&ndash;Moderate</td>
-              <td>Low</td>
-              <td>Smooths across high-contrast boundaries</td>
+              <td><strong>Detail &amp; Texture Recovery</strong></td>
+              <td>Often blurs fine details or relies on patch matching</td>
+              <td>Stronger restoration of complex structures and high-frequency textures</td>
             </tr>
             <tr>
-              <td><strong>Median Filter</strong></td>
-              <td>Non-linear</td>
-              <td>Impulse (Salt-and-Pepper)</td>
-              <td>Good (preserves step edges)</td>
-              <td>Low&ndash;Moderate</td>
-              <td>Can erase thin lines or fine corner details</td>
+              <td><strong>Task Scope</strong></td>
+              <td>Mostly designed for specific noise or smoothing operations</td>
+              <td>Adaptable to denoising, deblurring, super-resolution, and joint restoration</td>
             </tr>
             <tr>
-              <td><strong>Bilateral Filter</strong></td>
-              <td>Non-linear</td>
-              <td>Additive Gaussian</td>
-              <td>High</td>
-              <td>Moderate&ndash;High</td>
-              <td>Less effective at high noise levels; slow on large kernels</td>
+              <td><strong>Compute &amp; Data Needs</strong></td>
+              <td>No training dataset required; lightweight CPU execution for small kernels</td>
+              <td>Requires training data and GPU/accelerator resources for fast inference</td>
             </tr>
             <tr>
-              <td><strong>Non-Local Means (NLM)</strong></td>
-              <td>Patch-based</td>
-              <td>Additive Gaussian</td>
-              <td>Very High (preserves textures)</td>
-              <td>High</td>
-              <td>Computationally expensive due to patch-matching search</td>
+              <td><strong>Failure Modes</strong></td>
+              <td>Over-smoothing, edge haloing, or high search cost</td>
+              <td>Domain shift on unseen degradations or hallucinated fine details</td>
             </tr>
           </tbody>
         </table>
@@ -455,12 +368,16 @@
       <h2>4. Real-World Applications</h2>
       <ol class="app-list">
         <li>
-          <strong>Mobile &amp; Digital Camera Image Signal Processors (ISPs):</strong> Modern smartphone camera pipelines integrate fast bilateral and non-local filtering stages alongside multi-frame alignment to suppress low-light sensor noise in real time without exhausting mobile battery life (Hasinoff et al., <em>ACM Transactions on Graphics</em>, 2016).
+          <strong>Low-Light &amp; High-ISO Photography Enhancement:</strong> Pretrained CNN and transformer-based restoration models help recover clean colors, edges, and fine textures from noisy low-light photographs captured under high sensor gain without excessive smoothing.
         </li>
         <li>
-          <strong>Medical Ultrasound &amp; Low-Dose CT Preprocessing:</strong> In clinical imaging, speckle noise and quantum noise obscure tissue boundaries. Edge-preserving filters such as Bilateral and NLM filters are widely deployed prior to diagnostic viewing or segmentation to suppress noise while keeping anatomical contours sharp (Coup&eacute; et al., <em>IEEE Transactions on Medical Imaging</em>, 2009).
+          <strong>Archival, Historical &amp; Surveillance Footage Enhancement:</strong> Restoration models trained for denoising, deblurring, and super-resolution assist in improving readability of degraded historical photos, scanned documents, and low-resolution inspection imagery.
         </li>
       </ol>
+      <p>
+        How restored outputs are measured&mdash;such as objective fidelity metrics versus perceptual quality and practical deployment trade-offs&mdash;is examined further in
+        <a href="section-6.html" class="inline-link">Section 6: Restoration Quality and Applications</a>.
+      </p>
     </section>
 
     <!-- 5. Curated External Resources -->
@@ -468,85 +385,84 @@
       <h2>5. Curated External Resources &amp; Annotations</h2>
 
       <div class="resource-item">
-        <h3>1. Bilateral Filtering for Gray and Color Images</h3>
+        <h3>1. Beyond a Gaussian Denoiser: Residual Learning of Deep CNN for Image Denoising</h3>
         <ul class="resource-meta">
-          <li><strong>(a) Author / Organization:</strong> Carlo Tomasi and Roberto Manduchi (IEEE International Conference on Computer Vision, ICCV)</li>
-          <li><strong>(b) Resource Type &amp; Year:</strong> Peer-Reviewed Scientific Publication (1998)</li>
-          <li><strong>(c) DOI / URL:</strong> <a href="https://doi.org/10.1109/ICCV.1998.710815" target="_blank" rel="noopener">https://doi.org/10.1109/ICCV.1998.710815</a></li>
-          <li><strong>(d) Concept Supported:</strong> Edge-preserving non-linear spatial filtering (Bilateral Filter).</li>
-          <li><strong>(e) Why Learners Should Open It:</strong> This foundational paper introduces the mathematical formulation combining spatial domain filtering with photometric range filtering. Learners can inspect the original visual comparisons showing how bilateral filtering eliminates Gaussian noise without blurring high-contrast object boundaries, serving as our primary authoritative reference.</li>
+          <li><strong>(a) Author / Organization:</strong> Kai Zhang, Wangmeng Zuo, Yunjin Chen, Deyu Meng, and Lei Zhang (IEEE Transactions on Image Processing)</li>
+          <li><strong>(b) Resource Type &amp; Year:</strong> Peer-Reviewed Scientific Publication (2017)</li>
+          <li><strong>(c) DOI / URL:</strong> <a href="https://doi.org/10.1109/TIP.2017.2662206" target="_blank" rel="noopener">https://doi.org/10.1109/TIP.2017.2662206</a></li>
+          <li><strong>(d) Concept Supported:</strong> Residual learning CNNs (DnCNN), blind Gaussian denoising, and general restoration tasks.</li>
+          <li><strong>(e) Why Learners Should Open It:</strong> This foundational paper explains how predicting residual noise stabilizes training and allows a single CNN architecture to support denoising, super-resolution, and JPEG deblocking.</li>
         </ul>
       </div>
 
       <div class="resource-item">
-        <h3>2. A Non-Local Algorithm for Image Denoising</h3>
+        <h3>2. Restormer: Efficient Transformer for High-Resolution Image Restoration</h3>
         <ul class="resource-meta">
-          <li><strong>(a) Author / Organization:</strong> Antoni Buades, Bartomeu Coll, and Jean-Michel Morel (IEEE CVPR)</li>
-          <li><strong>(b) Resource Type &amp; Year:</strong> Peer-Reviewed Scientific Publication (2005)</li>
-          <li><strong>(c) DOI / URL:</strong> <a href="https://doi.org/10.1109/CVPR.2005.38" target="_blank" rel="noopener">https://doi.org/10.1109/CVPR.2005.38</a></li>
-          <li><strong>(d) Concept Supported:</strong> Patch-based denoising and Non-Local Means (NLM) averaging.</li>
-          <li><strong>(e) Why Learners Should Open It:</strong> Unlike local neighborhood filters, this paper demonstrates how exploiting self-similar image patches across a broader search window preserves fine repeating textures and defines the &ldquo;method noise&rdquo; evaluation criterion supporting our verified claim below.</li>
+          <li><strong>(a) Author / Organization:</strong> Syed Waqas Zamir, Aditya Arora, Salman Khan, Munawar Hayat, Fahad Shahbaz Khan, and Ming-Hsuan Yang (CVPR)</li>
+          <li><strong>(b) Resource Type &amp; Year:</strong> Peer-Reviewed Conference Paper (2022)</li>
+          <li><strong>(c) DOI / URL:</strong> <a href="https://doi.org/10.1109/CVPR52688.2022.00564" target="_blank" rel="noopener">https://doi.org/10.1109/CVPR52688.2022.00564</a></li>
+          <li><strong>(d) Concept Supported:</strong> Modern deep image restoration across image denoising, motion/defocus deblurring, and super-resolution.</li>
+          <li><strong>(e) Why Learners Should Open It:</strong> It shows how high-resolution restoration architectures capture long-range image context while staying computationally tractable across multiple restoration tasks.</li>
         </ul>
       </div>
 
       <div class="resource-item">
-        <h3>3. OpenCV Documentation: Smoothing Images (Mean, Gaussian, Median, Bilateral)</h3>
+        <h3>3. Simple Baselines for Image Restoration (NAFNet)</h3>
         <ul class="resource-meta">
-          <li><strong>(a) Author / Organization:</strong> OpenCV Team (Open Source Computer Vision Library)</li>
-          <li><strong>(b) Resource Type &amp; Year:</strong> Official Software Documentation &amp; Tutorial (2024)</li>
-          <li><strong>(c) DOI / URL:</strong> <a href="https://docs.opencv.org/4.x/d4/d13/tutorial_py_filtering.html" target="_blank" rel="noopener">https://docs.opencv.org/4.x/d4/d13/tutorial_py_filtering.html</a></li>
-          <li><strong>(d) Concept Supported:</strong> Practical kernel behavior of Mean, Gaussian, Median, and Bilateral filters.</li>
-          <li><strong>(e) Why Learners Should Open It:</strong> This official guide bridges mathematical definitions and real software behavior by showing concrete kernel matrices, side-by-side output images, and API parameters, helping students intuitively grasp how each filter alters pixel intensities.</li>
+          <li><strong>(a) Author / Organization:</strong> Liangyu Chen, Xiaojie Chu, Xiangyu Zhang, and Jian Sun (ECCV / arXiv)</li>
+          <li><strong>(b) Resource Type &amp; Year:</strong> Technical Paper / Research Preprint (2022)</li>
+          <li><strong>(c) DOI / URL:</strong> <a href="https://arxiv.org/abs/2204.04676" target="_blank" rel="noopener">https://arxiv.org/abs/2204.04676</a></li>
+          <li><strong>(d) Concept Supported:</strong> Streamlined CNN restoration design and efficiency trade-offs in denoising and deblurring.</li>
+          <li><strong>(e) Why Learners Should Open It:</strong> It provides a clear empirical comparison of restoration blocks and demonstrates that clean architectural design can achieve strong denoising and deblurring performance with lower complexity.</li>
         </ul>
       </div>
 
       <div class="resource-item">
-        <h3>4. OpenCV Documentation: Image Denoising (Non-Local Means)</h3>
+        <h3>4. DnCNN Official Project Repository</h3>
         <ul class="resource-meta">
-          <li><strong>(a) Author / Organization:</strong> OpenCV Team (Open Source Computer Vision Library)</li>
-          <li><strong>(b) Resource Type &amp; Year:</strong> Official Software Documentation &amp; Tutorial (2024)</li>
-          <li><strong>(c) DOI / URL:</strong> <a href="https://docs.opencv.org/4.x/d5/d69/tutorial_py_non_local_means.html" target="_blank" rel="noopener">https://docs.opencv.org/4.x/d5/d69/tutorial_py_non_local_means.html</a></li>
-          <li><strong>(d) Concept Supported:</strong> Computational trade-offs and parameter tuning (<code>h</code>, <code>templateWindowSize</code>, <code>searchWindowSize</code>) in Non-Local Means.</li>
-          <li><strong>(e) Why Learners Should Open It:</strong> It clearly explains why NLM requires significantly higher computational cost than local filters and demonstrates how patch-matching parameters control the balance between noise removal and texture preservation.</li>
+          <li><strong>(a) Author / Organization:</strong> Kai Zhang (cszn / DnCNN on GitHub)</li>
+          <li><strong>(b) Resource Type &amp; Year:</strong> Authoritative Code &amp; Documentation Repository (2017&ndash;present)</li>
+          <li><strong>(c) DOI / URL:</strong> <a href="https://github.com/cszn/DnCNN" target="_blank" rel="noopener">https://github.com/cszn/DnCNN</a></li>
+          <li><strong>(d) Concept Supported:</strong> Practical implementation and task setup for CNN-based image denoising and restoration.</li>
+          <li><strong>(e) Why Learners Should Open It:</strong> Students can inspect how residual learning and training configurations are structured in practice and trace how denoising models connect to broader restoration frameworks.</li>
         </ul>
       </div>
 
       <div class="resource-item">
-        <h3>5. Scikit-image: Denoising a Picture (Visual Demonstration &amp; PSNR Comparison)</h3>
+        <h3>5. PyTorch Vision Models &amp; Pretrained Weights Documentation</h3>
         <ul class="resource-meta">
-          <li><strong>(a) Author / Organization:</strong> Scikit-image Development Team</li>
-          <li><strong>(b) Resource Type &amp; Year:</strong> Technical Tutorial &amp; Visual Demonstration (2024)</li>
-          <li><strong>(c) DOI / URL:</strong> <a href="https://scikit-image.org/docs/stable/auto_examples/filters/plot_denoise.html" target="_blank" rel="noopener">https://scikit-image.org/docs/stable/auto_examples/filters/plot_denoise.html</a></li>
-          <li><strong>(d) Concept Supported:</strong> Visual comparison across classical denoising algorithms under identical noise conditions.</li>
-          <li><strong>(e) Why Learners Should Open It:</strong> Learners can immediately inspect high-resolution visual side-by-side results and quantitative PSNR metrics on the same noisy test image, making the smoothing-versus-detail trade-off easy to verify visually.</li>
+          <li><strong>(a) Author / Organization:</strong> PyTorch Contributors (PyTorch Foundation)</li>
+          <li><strong>(b) Resource Type &amp; Year:</strong> Official Framework Documentation (2024&ndash;2026)</li>
+          <li><strong>(c) DOI / URL:</strong> <a href="https://pytorch.org/vision/stable/models.html" target="_blank" rel="noopener">https://pytorch.org/vision/stable/models.html</a></li>
+          <li><strong>(d) Concept Supported:</strong> Pretrained vision models, learned representations, and inference workflows.</li>
+          <li><strong>(e) Why Learners Should Open It:</strong> It helps learners understand how pretrained neural network weights are organized, loaded for inference, and reused rather than training every model from scratch.</li>
         </ul>
       </div>
     </section>
 
-    <!-- 6. Reflection & Verified Claim -->
+    <!-- 6. Reflection & AI/Source Statement -->
     <section class="card">
-      <h2>6. Learning Reflection &amp; Verified Claim</h2>
+      <h2>6. Learning Reflection &amp; AI / Source Use</h2>
       <ul>
         <li>
-          <strong>Key Learning Points:</strong> Studying classical denoising clarified why noise statistics dictate filter choice&mdash;linear Gaussian kernels work well for zero-mean thermal noise, whereas rank-order Median filtering is essential for impulse outlier spikes.
+          <strong>Key Learning Points:</strong> AI-based image restoration shifts from hand-crafted local pixel averaging to data-driven learned priors, allowing models to address denoising, deblurring, and super-resolution more flexibly when training data matches the target degradation.
         </li>
         <li>
-          <strong>Common Misconception / Limitation:</strong> A common misconception is that enlarging a filter&rsquo;s window size always improves image quality. In reality, larger spatial windows severely oversmooth fine textures, and traditional handcrafted filters lack semantic understanding of image content&mdash;a bottleneck directly addressed by learned priors in
-          <a href="section-3.html" class="inline-link">Section 3: AI-Based Image Restoration</a> (where convolutional and pretrained networks learn natural image structures rather than relying on fixed pixel weights).
+          <strong>Limitation / Misconception:</strong> A common misconception is that an AI restoration model automatically recovers true ground-truth detail from any degraded image. In practice, models rely on learned priors and training distributions; when inputs are severely degraded or out-of-distribution, outputs can miss fine details or introduce plausible-looking artifacts rather than guaranteed true pixels.
         </li>
         <li>
-          <strong>Verified Technical Claim:</strong> According to Buades, Coll, and Morel (<em>CVPR 2005</em>), Non-Local Means achieves superior detail preservation over local smoothing filters because natural images contain abundant self-similar patches, allowing noise to be averaged out across structurally identical regions rather than spatially adjacent pixels.
+          <strong>Verified Claim:</strong> As shown in Zhang et al. (<em>IEEE TIP</em>, 2017), residual learning in DnCNN separates noise estimation from clean image reconstruction, enabling a single learned network to handle blind Gaussian noise levels and extend to related restoration tasks such as super-resolution and deblocking.
         </li>
       </ul>
 
       <div class="callout">
-        <strong>AI and Source Use Statement:</strong> Generative AI (Gemini) was used to structure the HTML layout, generate the inline SVG kernel illustration, and refine English phrasing for clarity. All technical definitions, filter properties, and application claims were independently verified against primary academic publications (Tomasi &amp; Manduchi, 1998; Buades et al., 2005) and official OpenCV / Scikit-image documentation.
+        <strong>AI and Source Use Statement:</strong> Generative AI was used to help organize the section structure, draft clear technical explanations, and generate the inline SVG pipeline diagram. All technical concepts, comparisons, and links were reviewed and cross-checked against referenced papers (Zhang et al., 2017; Zamir et al., 2022; Chen et al., 2022) and official documentation before publishing.
       </div>
     </section>
   </main>
 
   <footer>
-    Topic #2: Multimedia Denoising and Restoration &bull; Section 2 Authored by 張凱傑 (Jason Chang, 1140403)
+    Topic #2: Multimedia Denoising and Restoration &bull; Section 3 Authored by 蘇泓謙 (Hung-Chien Su, 1140310)
   </footer>
 
 </body>

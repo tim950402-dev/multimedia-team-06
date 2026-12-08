@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resource Library | Multimedia Denoising &amp; Restoration</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #1e293b;
+      --muted: #475569;
+      --primary: #1d4ed8;
+      --primary-light: #eff6ff;
+      --border: #e2e8f0;
+      --accent: #0f766e;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0f172a, #1e3a8a);
+      color: #ffffff;
+      padding: 2rem 1.25rem 1.5rem;
+    }
+
+    .header-inner, main, footer {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .topic-tag {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      letter-spacing: 0.02em;
+      margin-bottom: 0.75rem;
+    }
+
+    header h1 {
+      margin: 0 0 0.5rem;
+      font-size: 1.9rem;
+      line-height: 1.3;
+    }
+
+    .subtitle {
+      margin: 0;
+      font-size: 0.98rem;
+      color: #cbd5e1;
+    }
+
+    nav {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .nav-list {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0.6rem 1.25rem;
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1rem;
+      font-size: 0.9rem;
+    }
+
+    .nav-list a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 500;
+      padding: 0.2rem 0.4rem;
+      border-radius: 4px;
+    }
+
+    .nav-list a:hover {
+      color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .nav-list a.active {
+      color: var(--primary);
+      background: var(--primary-light);
+      font-weight: 700;
+    }
+
+    main {
+      padding: 1.75rem 1.25rem 3rem;
+    }
+
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.5rem 1.75rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    h2 {
+      margin-top: 0;
+      font-size: 1.3rem;
+      color: #0f172a;
+      border-left: 4px solid var(--primary);
+      padding-left: 0.75rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .sec-link {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .sec-link:hover {
+      text-decoration: underline;
+    }
+
+    p {
+      margin: 0.5rem 0;
+    }
+
+    a {
+      color: var(--primary);
+    }
+
+    .jump-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+    }
+
+    .jump-bar a {
+      background: var(--primary-light);
+      color: #1e3a8a;
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 0.3rem 0.7rem;
+      border-radius: 6px;
+      border: 1px solid #bfdbfe;
+    }
+
+    .jump-bar a:hover {
+      background: #dbeafe;
+    }
+
+    .resource-list {
+      list-style: none;
+      padding: 0;
+      margin: 0.85rem 0 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .resource-item {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.95rem 1.15rem;
+      background: #fcfdff;
+    }
+
+    .resource-item.placeholder {
+      border-style: dashed;
+      background: #f8fafc;
+      color: var(--muted);
+    }
+
+    .resource-title {
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 0.25rem;
+    }
+
+    .resource-meta {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 0.45rem;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.12rem 0.5rem;
+      border-radius: 999px;
+      background: #ccfbf1;
+      color: #115e59;
+      margin-left: 0.4rem;
+      vertical-align: middle;
+    }
+
+    .resource-item p {
+      margin: 0.25rem 0;
+      font-size: 0.92rem;
+    }
+
+    footer {
+      padding: 1.25rem;
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="topic-tag">Topic #2: Multimedia Denoising and Restoration</div>
+      <h1>Group Resource Library</h1>
+      <p class="subtitle">
+        Consolidated annotated references—including peer-reviewed papers, technical standards, and learning guides—supporting all six sections of our hub.
+      </p>
+    </div>
+  </header>
+
+  <nav aria-label="Site navigation">
+    <ul class="nav-list">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="section-1.html">1. Noise &amp; Degradation</a></li>
+      <li><a href="section-2.html">2. Traditional Image</a></li>
+      <li><a href="section-3.html">3. AI Restoration</a></li>
+      <li><a href="section-4.html">4. Audio Reduction</a></li>
+      <li><a href="section-5.html">5. Video Restoration</a></li>
+      <li><a href="section-6.html">6. Quality &amp; Applications</a></li>
+      <li><a href="resources.html" class="active">Resource Library</a></li>
+      <li><a href="contributions.html">Team Contributions</a></li>
+    </ul>
+  </nav>
+
+  <main>
+
+    <section id="guide">
+      <h2>Quick Navigation by Section</h2>
+      <p>
+        Each section contributes at least five credible, annotated resources, including at least one peer-reviewed publication, international standard, or authoritative technical reference.
+      </p>
+      <div class="jump-bar">
+        <a href="#sec1">Section 1: Noise &amp; Degradation</a>
+        <a href="#sec2">Section 2: Traditional Image</a>
+        <a href="#sec3">Section 3: AI Restoration</a>
+        <a href="#sec4">Section 4: Audio Reduction</a>
+        <a href="#sec5">Section 5: Video Restoration</a>
+        <a href="#sec6">Section 6: Quality &amp; Applications</a>
+      </div>
+    </section>
+
+    <!-- Section 1 Placeholder -->
+    <section id="sec1">
+      <h2>
+        <span>Section 1: Multimedia Noise and Degradation</span>
+        <a href="section-1.html" class="sec-link">Go to Section 1 &rarr;</a>
+      </h2>
+      <ul class="resource-list">
+        <li class="resource-item placeholder">
+          <div class="resource-title">[組員 1 請貼上 5 筆附註資源 — 複製下方格式]</div>
+          <div class="resource-meta">
+            <strong>Author/Org:</strong> [作者或機構] &nbsp;|&nbsp;
+            <strong>Type &amp; Year:</strong> [類型與年份] &nbsp;|&nbsp;
+            <strong>DOI / URL:</strong> <a href="#">[有效連結]</a>
+          </div>
+          <p><strong>Concept Supported:</strong> [此資源支持的具體概念]</p>
+          <p><strong>Why Open It:</strong> [推薦學習者點開閱讀的理由]</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Section 2 Placeholder -->
+    <section id="sec2">
+      <h2>
+        <span>Section 2: Traditional Image Denoising</span>
+        <a href="section-2.html" class="sec-link">Go to Section 2 &rarr;</a>
+      </h2>
+      <ul class="resource-list">
+        <li class="resource-item placeholder">
+          <div class="resource-title">[組員 2 請貼上 5 筆附註資源 — 至少含 1 篇學術論文或權威技術資料]</div>
+          <div class="resource-meta">
+            <strong>Author/Org:</strong> [作者或機構] &nbsp;|&nbsp;
+            <strong>Type &amp; Year:</strong> [類型與年份] &nbsp;|&nbsp;
+            <strong>DOI / URL:</strong> <a href="#">[有效連結]</a>
+          </div>
+          <p><strong>Concept Supported:</strong> [此資源支持的具體概念]</p>
+          <p><strong>Why Open It:</strong> [推薦學習者點開閱讀的理由]</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Section 3 Placeholder -->
+    <section id="sec3">
+      <h2>
+        <span>Section 3: AI-Based Image Restoration</span>
+        <a href="section-3.html" class="sec-link">Go to Section 3 &rarr;</a>
+      </h2>
+      <ul class="resource-list">
+        <li class="resource-item placeholder">
+          <div class="resource-title">[組員 3 請貼上 5 筆附註資源 — 建議含 DnCNN / Restormer 等原始技術論文]</div>
+          <div class="resource-meta">
+            <strong>Author/Org:</strong> [作者或機構] &nbsp;|&nbsp;
+            <strong>Type &amp; Year:</strong> [類型與年份] &nbsp;|&nbsp;
+            <strong>DOI / URL:</strong> <a href="#">[有效連結]</a>
+          </div>
+          <p><strong>Concept Supported:</strong> [此資源支持的具體概念]</p>
+          <p><strong>Why Open It:</strong> [推薦學習者點開閱讀的理由]</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Section 4 Placeholder -->
+    <section id="sec4">
+      <h2>
+        <span>Section 4: Audio Noise Reduction</span>
+        <a href="section-4.html" class="sec-link">Go to Section 4 &rarr;</a>
+      </h2>
+      <ul class="resource-list">
+        <li class="resource-item placeholder">
+          <div class="resource-title">[組員 4 請貼上 5 筆附註資源 — 建議含譜減法 / Wiener 濾波或語音增強文獻]</div>
+          <div class="resource-meta">
+            <strong>Author/Org:</strong> [作者或機構] &nbsp;|&nbsp;
+            <strong>Type &amp; Year:</strong> [類型與年份] &nbsp;|&nbsp;
+            <strong>DOI / URL:</strong> <a href="#">[有效連結]</a>
+          </div>
+          <p><strong>Concept Supported:</strong> [此資源支持的具體概念]</p>
+          <p><strong>Why Open It:</strong> [推薦學習者點開閱讀的理由]</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Section 5 Placeholder -->
+    <section id="sec5">
+      <h2>
+        <span>Section 5: Video Denoising and Restoration</span>
+        <a href="section-5.html" class="sec-link">Go to Section 5 &rarr;</a>
+      </h2>
+      <ul class="resource-list">
+        <li class="resource-item placeholder">
+          <div class="resource-title">[組員 5 請貼上 5 筆附註資源 — 建議含時空去噪 / 運動對齊相關論文或技術文件]</div>
+          <div class="resource-meta">
+            <strong>Author/Org:</strong> [作者或機構] &nbsp;|&nbsp;
+            <strong>Type &amp; Year:</strong> [類型與年份] &nbsp;|&nbsp;
+            <strong>DOI / URL:</strong> <a href="#">[有效連結]</a>
+          </div>
+          <p><strong>Concept Supported:</strong> [此資源支持的具體概念]</p>
+          <p><strong>Why Open It:</strong> [推薦學習者點開閱讀的理由]</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Section 6 Complete -->
+    <section id="sec6">
+      <h2>
+        <span>Section 6: Restoration Quality and Applications</span>
+        <a href="section-6.html" class="sec-link">Go to Section 6 &rarr;</a>
+      </h2>
+      <ul class="resource-list">
+        <li class="resource-item">
+          <div class="resource-title">
+            1. Image Quality Assessment: From Error Visibility to Structural Similarity
+            <span class="badge">Journal Paper</span>
+          </div>
+          <div class="resource-meta">
+            <strong>Authors:</strong> Zhou Wang, Alan C. Bovik, Hamid R. Sheikh, &amp; Eero P. Simoncelli &nbsp;|&nbsp;
+            <strong>Publication:</strong> <em>IEEE Transactions on Image Processing</em>, Vol. 13, No. 4 (2004) &nbsp;|&nbsp;
+            <strong>DOI:</strong> <a href="https://doi.org/10.1109/TIP.2003.819861" target="_blank" rel="noopener">https://doi.org/10.1109/TIP.2003.819861</a>
+          </div>
+          <p><strong>Concept Supported:</strong> Mathematical formulation and perceptual motivation of SSIM (luminance, contrast, and structural comparison).</p>
+          <p><strong>Why Open It:</strong> Clearly explains why preserving local spatial structure aligns better with human visual perception than pixel-by-pixel error.</p>
+        </li>
+
+        <li class="resource-item">
+          <div class="resource-title">
+            2. Mean Squared Error: Love It or Leave It? A New Look at Signal Fidelity Measures
+            <span class="badge">Technical Article</span>
+          </div>
+          <div class="resource-meta">
+            <strong>Authors:</strong> Zhou Wang &amp; Alan C. Bovik &nbsp;|&nbsp;
+            <strong>Publication:</strong> <em>IEEE Signal Processing Magazine</em>, Vol. 26, No. 1 (2009) &nbsp;|&nbsp;
+            <strong>DOI:</strong> <a href="https://doi.org/10.1109/MSP.2008.930649" target="_blank" rel="noopener">https://doi.org/10.1109/MSP.2008.930649</a>
+          </div>
+          <p><strong>Concept Supported:</strong> Documented limitations of MSE and PSNR as perceptual quality predictors.</p>
+          <p><strong>Why Open It:</strong> Features visual demonstrations proving that images with identical MSE/PSNR can have drastically different perceived quality.</p>
+        </li>
+
+        <li class="resource-item">
+          <div class="resource-title">
+            3. The Unreasonable Effectiveness of Deep Features as a Perceptual Metric
+            <span class="badge">Conference Paper</span>
+          </div>
+          <div class="resource-meta">
+            <strong>Authors:</strong> Richard Zhang, Phillip Isola, Alexei A. Efros, Eli Shechtman, &amp; Oliver Wang &nbsp;|&nbsp;
+            <strong>Publication:</strong> <em>IEEE/CVF CVPR</em> (2018) &nbsp;|&nbsp;
+            <strong>DOI / URL:</strong> <a href="https://doi.org/10.1109/CVPR.2018.00068" target="_blank" rel="noopener">https://doi.org/10.1109/CVPR.2018.00068</a> (<a href="https://arxiv.org/abs/1801.03924" target="_blank" rel="noopener">arXiv</a>)
+          </div>
+          <p><strong>Concept Supported:</strong> Deep perceptual quality evaluation (LPIPS) for AI-based image restoration and super-resolution.</p>
+          <p><strong>Why Open It:</strong> Demonstrates how deep neural features outperform PSNR and SSIM in matching human perceptual judgments on AI-restored visuals.</p>
+        </li>
+
+        <li class="resource-item">
+          <div class="resource-title">
+            4. ITU-T Recommendation P.862: Perceptual Evaluation of Speech Quality (PESQ)
+            <span class="badge">Technical Standard</span>
+          </div>
+          <div class="resource-meta">
+            <strong>Organization:</strong> International Telecommunication Union (ITU-T) &nbsp;|&nbsp;
+            <strong>Year:</strong> 2001 &nbsp;|&nbsp;
+            <strong>URL:</strong> <a href="https://www.itu.int/rec/T-REC-P.862" target="_blank" rel="noopener">https://www.itu.int/rec/T-REC-P.862</a>
+          </div>
+          <p><strong>Concept Supported:</strong> Standardized objective measurement of perceptual speech quality in telephony and audio noise reduction.</p>
+          <p><strong>Why Open It:</strong> Official telecommunications standard detailing how objective audio comparisons map onto human Mean Opinion Scores (MOS).</p>
+        </li>
+
+        <li class="resource-item">
+          <div class="resource-title">
+            5. An Algorithm for Intelligibility Prediction of Time–Frequency Weighted Noisy Speech
+            <span class="badge">Journal Paper</span>
+          </div>
+          <div class="resource-meta">
+            <strong>Authors:</strong> Cees H. Taal, Richard C. Hendriks, Richard Heusdens, &amp; Jesper Jensen &nbsp;|&nbsp;
+            <strong>Publication:</strong> <em>IEEE Transactions on Audio, Speech, and Language Processing</em>, Vol. 19, No. 7 (2011) &nbsp;|&nbsp;
+            <strong>DOI:</strong> <a href="https://doi.org/10.1109/TASL.2011.2114881" target="_blank" rel="noopener">https://doi.org/10.1109/TASL.2011.2114881</a>
+          </div>
+          <p><strong>Concept Supported:</strong> Short-Time Objective Intelligibility (STOI) for evaluating noisy speech enhancement algorithms.</p>
+          <p><strong>Why Open It:</strong> Clarifies the distinction between listening comfort (quality) and word recognition accuracy (intelligibility) in audio restoration.</p>
+        </li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Multimedia Learning Hub &mdash; Topic #2: Multimedia Denoising and Restoration | Resource Library</p>
+  </footer>
+
+</body>
+</html>

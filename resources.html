@@ -289,22 +289,66 @@
       </ul>
     </section>
 
-    <!-- Section 2 Placeholder -->
+    <!-- Section 2 -->
     <section id="sec2">
       <h2>
         <span>Section 2: Traditional Image Denoising</span>
         <a href="section-2.html" class="sec-link">Go to Section 2 &rarr;</a>
       </h2>
       <ul class="resource-list">
-        <li class="resource-item placeholder">
-          <div class="resource-title">[組員 2 請貼上 5 筆附註資源 — 至少含 1 篇學術論文或權威技術資料]</div>
+        <li class="resource-item">
+          <div class="resource-title">1. Bilateral Filtering for Gray and Color Images</div>
           <div class="resource-meta">
-            <strong>Author/Org:</strong> [作者或機構] &nbsp;|&nbsp;
-            <strong>Type &amp; Year:</strong> [類型與年份] &nbsp;|&nbsp;
-            <strong>DOI / URL:</strong> <a href="#">[有效連結]</a>
+            <strong>Author/Org:</strong> Carlo Tomasi &amp; Roberto Manduchi (IEEE ICCV) &nbsp;|&nbsp;
+            <strong>Type &amp; Year:</strong> Peer-Reviewed Scientific Publication (1998) &nbsp;|&nbsp;
+            <strong>DOI / URL:</strong> <a href="https://doi.org/10.1109/ICCV.1998.710815" target="_blank" rel="noopener">https://doi.org/10.1109/ICCV.1998.710815</a>
           </div>
-          <p><strong>Concept Supported:</strong> [此資源支持的具體概念]</p>
-          <p><strong>Why Open It:</strong> [推薦學習者點開閱讀的理由]</p>
+          <p><strong>Concept Supported:</strong> Edge-preserving non-linear spatial filtering (Bilateral Filter).</p>
+          <p><strong>Why Open It:</strong> Introduces the foundational mathematical formulation combining spatial distance and intensity similarity weights, showing how Gaussian noise can be removed without blurring sharp object boundaries.</p>
+        </li>
+
+        <li class="resource-item">
+          <div class="resource-title">2. A Non-Local Algorithm for Image Denoising</div>
+          <div class="resource-meta">
+            <strong>Author/Org:</strong> Antoni Buades, Bartomeu Coll, &amp; Jean-Michel Morel (IEEE CVPR) &nbsp;|&nbsp;
+            <strong>Type &amp; Year:</strong> Peer-Reviewed Scientific Publication (2005) &nbsp;|&nbsp;
+            <strong>DOI / URL:</strong> <a href="https://doi.org/10.1109/CVPR.2005.38" target="_blank" rel="noopener">https://doi.org/10.1109/CVPR.2005.38</a>
+          </div>
+          <p><strong>Concept Supported:</strong> Patch-based denoising and Non-Local Means (NLM) averaging.</p>
+          <p><strong>Why Open It:</strong> Demonstrates how exploiting self-similar image patches across a wider search window preserves fine repeating textures and defines the &ldquo;method noise&rdquo; evaluation criterion.</p>
+        </li>
+
+        <li class="resource-item">
+          <div class="resource-title">3. OpenCV Documentation: Smoothing Images (Mean, Gaussian, Median, Bilateral)</div>
+          <div class="resource-meta">
+            <strong>Author/Org:</strong> OpenCV Team &nbsp;|&nbsp;
+            <strong>Type &amp; Year:</strong> Official Software Documentation &amp; Tutorial (2024) &nbsp;|&nbsp;
+            <strong>DOI / URL:</strong> <a href="https://docs.opencv.org/4.x/d4/d13/tutorial_py_filtering.html" target="_blank" rel="noopener">https://docs.opencv.org/4.x/d4/d13/tutorial_py_filtering.html</a>
+          </div>
+          <p><strong>Concept Supported:</strong> Practical kernel behavior of Mean, Gaussian, Median, and Bilateral filters.</p>
+          <p><strong>Why Open It:</strong> Bridges mathematical definitions and real software behavior with concrete kernel matrices, side-by-side output images, and API parameters.</p>
+        </li>
+
+        <li class="resource-item">
+          <div class="resource-title">4. OpenCV Documentation: Image Denoising (Non-Local Means)</div>
+          <div class="resource-meta">
+            <strong>Author/Org:</strong> OpenCV Team &nbsp;|&nbsp;
+            <strong>Type &amp; Year:</strong> Official Software Documentation &amp; Tutorial (2024) &nbsp;|&nbsp;
+            <strong>DOI / URL:</strong> <a href="https://docs.opencv.org/4.x/d5/d69/tutorial_py_non_local_means.html" target="_blank" rel="noopener">https://docs.opencv.org/4.x/d5/d69/tutorial_py_non_local_means.html</a>
+          </div>
+          <p><strong>Concept Supported:</strong> Computational trade-offs and parameter tuning (<code>h</code>, <code>templateWindowSize</code>, <code>searchWindowSize</code>) in Non-Local Means.</p>
+          <p><strong>Why Open It:</strong> Explains why NLM requires higher computational cost than local filters and shows how patch-matching parameters balance noise removal against texture preservation.</p>
+        </li>
+
+        <li class="resource-item">
+          <div class="resource-title">5. Scikit-image: Denoising a Picture (Visual Demonstration &amp; PSNR Comparison)</div>
+          <div class="resource-meta">
+            <strong>Author/Org:</strong> Scikit-image Development Team &nbsp;|&nbsp;
+            <strong>Type &amp; Year:</strong> Technical Tutorial &amp; Visual Demonstration (2024) &nbsp;|&nbsp;
+            <strong>DOI / URL:</strong> <a href="https://scikit-image.org/docs/stable/auto_examples/filters/plot_denoise.html" target="_blank" rel="noopener">https://scikit-image.org/docs/stable/auto_examples/filters/plot_denoise.html</a>
+          </div>
+          <p><strong>Concept Supported:</strong> Visual comparison across classical denoising algorithms under identical noise conditions.</p>
+          <p><strong>Why Open It:</strong> Provides high-resolution visual side-by-side results and quantitative PSNR metrics on the same noisy test image to illustrate the smoothing-versus-detail trade-off.</p>
         </li>
       </ul>
     </section>

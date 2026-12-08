@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audio Noise Reduction | Multimedia Denoising &amp; Restoration</title>
+  <style>
+    :root{--bg:#f8fafc;--surface:#fff;--text:#1e293b;--muted:#475569;--primary:#1d4ed8;--border:#e2e8f0}
+    *{box-sizing:border-box} body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
+    nav{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--border)} .nav-container{max-width:960px;margin:auto;padding:.6rem 1.25rem;display:flex;flex-wrap:wrap;gap:.5rem 1rem} nav a{color:var(--muted);text-decoration:none;font-size:.9rem;font-weight:600} nav a.active,nav a:hover{color:var(--primary)}
+    header{background:linear-gradient(135deg,#0f172a,#1e3a8a);color:#fff;padding:2rem 1.25rem} .header-inner,main,footer{max-width:960px;margin:auto} header h1{margin:.25rem 0 .5rem} main{padding:1.75rem 1.25rem 3rem}
+    section{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:1.5rem 1.75rem;margin-bottom:1.5rem} h2{margin-top:0;border-left:4px solid var(--primary);padding-left:.75rem} table{width:100%;border-collapse:collapse} th,td{border:1px solid var(--border);padding:.65rem;text-align:left} th{background:#eff6ff} footer{padding:1.25rem;text-align:center;color:var(--muted);border-top:1px solid var(--border)}
+  </style>
+</head>
+<body>
+<nav aria-label="Site navigation"><div class="nav-container"><a href="index.html">Home</a><a href="section-1.html">1. Noise</a><a href="section-2.html">2. Traditional Image</a><a href="section-3.html">3. AI Image</a><a href="section-4.html" class="active">4. Audio</a><a href="section-5.html">5. Video</a><a href="section-6.html">6. Quality</a><a href="resources.html">Resources</a><a href="contributions.html">Team</a></div></nav>
+<header><div class="header-inner"><h1>Audio Noise Reduction</h1><p>Section 4 of 6 &nbsp;|&nbsp; Multimedia Denoising and Restoration</p></div></header>
+<main>
+<section id="representation"><h2>1. Time-Frequency Representation</h2><p>Audio is commonly analyzed with the Short-Time Fourier Transform or a related time-frequency representation. These representations distinguish speech and harmonic content from broadband or stationary background noise, allowing selective attenuation of noisy regions.</p></section>
+<section id="methods"><h2>2. Enhancement Methods</h2><table><thead><tr><th>Method</th><th>Core idea</th><th>Limitation</th></tr></thead><tbody><tr><td>Spectral subtraction</td><td>Estimate and subtract a noise spectrum</td><td>Can create musical noise</td></tr><tr><td>Wiener filtering</td><td>Apply frequency-dependent gain</td><td>Requires reliable signal and noise estimates</td></tr><tr><td>Noise gating</td><td>Reduce low-level segments</td><td>May remove quiet speech or emit discontinuities</td></tr><tr><td>Neural enhancement</td><td>Learn clean speech or masks from data</td><td>May generalize poorly outside training conditions</td></tr></tbody></table></section>
+<section id="evaluation"><h2>3. Listening and Intelligibility</h2><p>Waveform error alone does not predict whether listeners understand speech or find the result natural. Audio quality is assessed with listening tests and metrics such as PESQ and STOI, together with checks for clipping and residual noise.</p><p>Continue to <a href="section-6.html">Section 6: Restoration Quality and Applications</a>.</p></section>
+</main>
+<footer>&copy; Multimedia Learning Hub &ndash; Topic #2</footer>
+</body>
+</html>

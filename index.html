@@ -1,10 +1,484 @@
-index.html          # Home / 首頁
-section-1.html      # Student page / 個人頁面
-section-2.html
-section-3.html
-section-4.html
-section-5.html
-section-6.html
-resources.html      # Resource library / 資源庫
-contributions.html  # Contribution record / 貢獻紀錄
-images/             # Diagrams and images / 圖表與圖片
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Multimedia Learning Hub | Topic #2: Multimedia Denoising and Restoration</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #1e293b;
+      --muted: #475569;
+      --primary: #1d4ed8;
+      --primary-light: #eff6ff;
+      --border: #e2e8f0;
+      --accent: #0f766e;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0f172a, #1e3a8a);
+      color: #ffffff;
+      padding: 2.5rem 1.25rem 2rem;
+    }
+
+    .header-inner, main, footer {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .topic-tag {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      letter-spacing: 0.02em;
+      margin-bottom: 0.75rem;
+    }
+
+    header h1 {
+      margin: 0 0 0.6rem;
+      font-size: 2.1rem;
+      line-height: 1.25;
+    }
+
+    .subtitle {
+      margin: 0 0 0.9rem;
+      font-size: 1.05rem;
+      color: #e2e8f0;
+      max-width: 720px;
+    }
+
+    .meta-line {
+      margin: 0;
+      font-size: 0.92rem;
+      color: #cbd5e1;
+    }
+
+    nav {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .nav-list {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0.6rem 1.25rem;
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1rem;
+      font-size: 0.9rem;
+    }
+
+    .nav-list a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 500;
+      padding: 0.2rem 0.4rem;
+      border-radius: 4px;
+    }
+
+    .nav-list a:hover {
+      color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .nav-list a.active {
+      color: var(--primary);
+      background: var(--primary-light);
+      font-weight: 700;
+    }
+
+    main {
+      padding: 1.75rem 1.25rem 3rem;
+    }
+
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.5rem 1.75rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    h2 {
+      margin-top: 0;
+      font-size: 1.35rem;
+      color: #0f172a;
+      border-left: 4px solid var(--primary);
+      padding-left: 0.75rem;
+    }
+
+    p {
+      margin: 0.65rem 0;
+    }
+
+    ul.objectives {
+      margin: 0.75rem 0 0;
+      padding-left: 1.35rem;
+    }
+
+    ul.objectives li {
+      margin-bottom: 0.5rem;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .section-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.15rem 1.2rem;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+    }
+
+    .section-card:hover {
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.1);
+      transform: translateY(-2px);
+    }
+
+    .card-num {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--primary);
+      margin-bottom: 0.25rem;
+    }
+
+    .section-card h3 {
+      margin: 0 0 0.45rem;
+      font-size: 1.06rem;
+      color: #0f172a;
+    }
+
+    .section-card p {
+      margin: 0 0 0.85rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      padding-top: 0.6rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .card-author {
+      color: #334155;
+      font-weight: 600;
+    }
+
+    .card-cta {
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .hub-links {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .hub-btn {
+      display: block;
+      background: var(--primary-light);
+      border: 1px solid #bfdbfe;
+      border-radius: 8px;
+      padding: 1rem 1.2rem;
+      text-decoration: none;
+      color: #1e3a8a;
+      transition: background 0.15s ease;
+    }
+
+    .hub-btn:hover {
+      background: #dbeafe;
+    }
+
+    .hub-btn strong {
+      display: block;
+      font-size: 1.02rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .hub-btn span {
+      font-size: 0.88rem;
+      color: #334155;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 0.75rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.65rem 0.75rem;
+      text-align: left;
+    }
+
+    th {
+      background: #f1f5f9;
+      color: #0f172a;
+      font-weight: 700;
+    }
+
+    td a {
+      color: var(--primary);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    td a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      padding: 1.25rem;
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="topic-tag">EEB322 Final Group Project &bull; Group [請填組別]</div>
+      <h1>Multimedia Denoising and Restoration</h1>
+      <p class="subtitle">
+        An educational hub exploring how degradation in images, audio, and video is reduced while preserving useful signal information and perceptual quality.
+      </p>
+      <p class="meta-line">
+        <strong>Course:</strong> EEB322 Introduction to Multimedia Communications &nbsp;|&nbsp;
+        <strong>Topic #2</strong> &nbsp;|&nbsp;
+        <strong>Platform:</strong> GitHub Pages
+      </p>
+    </div>
+  </header>
+
+  <nav aria-label="Site navigation">
+    <ul class="nav-list">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="section-1.html">1. Noise &amp; Degradation</a></li>
+      <li><a href="section-2.html">2. Traditional Image</a></li>
+      <li><a href="section-3.html">3. AI Restoration</a></li>
+      <li><a href="section-4.html">4. Audio Reduction</a></li>
+      <li><a href="section-5.html">5. Video Restoration</a></li>
+      <li><a href="section-6.html">6. Quality &amp; Applications</a></li>
+      <li><a href="resources.html">Resource Library</a></li>
+      <li><a href="contributions.html">Team Contributions</a></li>
+    </ul>
+  </nav>
+
+  <main>
+
+    <!-- 1. Project Overview & Learning Objectives -->
+    <section id="objectives">
+      <h2>Project Overview &amp; Learning Objectives</h2>
+      <p>
+        Real-world multimedia signals are rarely captured or transmitted without distortion. Sensor limitations, low-light acquisition, background acoustics, motion blur, and lossy compression constantly degrade digital media. This learning hub guides learners from the physical origins of multimedia noise through classical filtering, deep-learning restoration, audio/video enhancement, and objective quality evaluation.
+      </p>
+      <ul class="objectives">
+        <li><strong>Identify degradation sources:</strong> Distinguish Gaussian, impulse, sensor, and acoustic noise, as well as blur and compression artifacts.</li>
+        <li><strong>Compare classical and AI restoration:</strong> Understand how spatial filters balance smoothing against detail preservation, and how learned priors advance image restoration.</li>
+        <li><strong>Understand modality-specific techniques:</strong> Explore time–frequency audio enhancement and spatial-temporal consistency in video restoration.</li>
+        <li><strong>Evaluate restoration quality critically:</strong> Select appropriate visual and audio metrics (MSE, PSNR, SSIM, LPIPS, PESQ, STOI) while recognizing their documented limitations.</li>
+      </ul>
+    </section>
+
+    <!-- 2. Section Navigation Cards -->
+    <section id="navigation">
+      <h2>Explore the Technical Sections</h2>
+      <div class="card-grid">
+
+        <a href="section-1.html" class="section-card">
+          <div>
+            <div class="card-num">Section 1</div>
+            <h3>Multimedia Noise and Degradation</h3>
+            <p>Gaussian, impulse, sensor, and audio noise; blur and compression artifacts; acquisition and transmission causes.</p>
+          </div>
+          <div class="card-footer">
+            <span class="card-author">[組員 1 姓名]</span>
+            <span class="card-cta">Read &rarr;</span>
+          </div>
+        </a>
+
+        <a href="section-2.html" class="section-card">
+          <div>
+            <div class="card-num">Section 2</div>
+            <h3>Traditional Image Denoising</h3>
+            <p>Mean, Gaussian, median, bilateral, and non-local means filtering; trade-offs between noise smoothing and edge retention.</p>
+          </div>
+          <div class="card-footer">
+            <span class="card-author">[組員 2 姓名]</span>
+            <span class="card-cta">Read &rarr;</span>
+          </div>
+        </a>
+
+        <a href="section-3.html" class="section-card">
+          <div>
+            <div class="card-num">Section 3</div>
+            <h3>AI-Based Image Restoration</h3>
+            <p>CNN and pretrained image denoisers, learned priors, and differences among denoising, deblurring, and super-resolution.</p>
+          </div>
+          <div class="card-footer">
+            <span class="card-author">[組員 3 姓名]</span>
+            <span class="card-cta">Read &rarr;</span>
+          </div>
+        </a>
+
+        <a href="section-4.html" class="section-card">
+          <div>
+            <div class="card-num">Section 4</div>
+            <h3>Audio Noise Reduction</h3>
+            <p>Time–frequency representations, spectral subtraction, Wiener filtering, noise gating, and speech enhancement workflows.</p>
+          </div>
+          <div class="card-footer">
+            <span class="card-author">[組員 4 姓名]</span>
+            <span class="card-cta">Read &rarr;</span>
+          </div>
+        </a>
+
+        <a href="section-5.html" class="section-card">
+          <div>
+            <div class="card-num">Section 5</div>
+            <h3>Video Denoising and Restoration</h3>
+            <p>Temporal correlation, spatial-temporal processing, motion alignment, and preventing temporal flicker across frames.</p>
+          </div>
+          <div class="card-footer">
+            <span class="card-author">[組員 5 姓名]</span>
+            <span class="card-cta">Read &rarr;</span>
+          </div>
+        </a>
+
+        <a href="section-6.html" class="section-card">
+          <div>
+            <div class="card-num">Section 6</div>
+            <h3>Restoration Quality and Applications</h3>
+            <p>MSE, PSNR, SSIM, LPIPS, PESQ, and STOI metrics, documented evaluation limitations, and real-world restoration cases.</p>
+          </div>
+          <div class="card-footer">
+            <span class="card-author">劉冠廷 (Tim Liu)</span>
+            <span class="card-cta">Read &rarr;</span>
+          </div>
+        </a>
+
+      </div>
+
+      <div class="hub-links">
+        <a href="resources.html" class="hub-btn">
+          <strong>Resource Library &rarr;</strong>
+          <span>Consolidated annotated papers, technical standards, and learning references across all sections.</span>
+        </a>
+        <a href="contributions.html" class="hub-btn">
+          <strong>Team Contributions &rarr;</strong>
+          <span>Detailed record of each member's section ownership, diagrams, curation, editing, and peer review.</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 3. Team Roster -->
+    <section id="members">
+      <h2>Team Members</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Section</th>
+              <th>Topic</th>
+              <th>Member Name</th>
+              <th>Student ID</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><a href="section-1.html">Section 1</a></td>
+              <td>Multimedia Noise and Degradation</td>
+              <td>[組員 1 姓名]</td>
+              <td>[組員 1 學號]</td>
+            </tr>
+            <tr>
+              <td><a href="section-2.html">Section 2</a></td>
+              <td>Traditional Image Denoising</td>
+              <td>[組員 2 姓名]</td>
+              <td>[組員 2 學號]</td>
+            </tr>
+            <tr>
+              <td><a href="section-3.html">Section 3</a></td>
+              <td>AI-Based Image Restoration</td>
+              <td>[組員 3 姓名]</td>
+              <td>[組員 3 學號]</td>
+            </tr>
+            <tr>
+              <td><a href="section-4.html">Section 4</a></td>
+              <td>Audio Noise Reduction</td>
+              <td>[組員 4 姓名]</td>
+              <td>[組員 4 學號]</td>
+            </tr>
+            <tr>
+              <td><a href="section-5.html">Section 5</a></td>
+              <td>Video Denoising and Restoration</td>
+              <td>[組員 5 姓名]</td>
+              <td>[組員 5 學號]</td>
+            </tr>
+            <tr>
+              <td><a href="section-6.html">Section 6</a></td>
+              <td>Restoration Quality and Applications</td>
+              <td>劉冠廷 (Tim Liu)</td>
+              <td>[你的學號]</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Multimedia Learning Hub &mdash; Topic #2: Multimedia Denoising and Restoration | Group [請填組別]</p>
+  </footer>
+
+</body>
+</html>

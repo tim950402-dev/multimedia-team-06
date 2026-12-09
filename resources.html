@@ -360,15 +360,55 @@
         <a href="section-3.html" class="sec-link">Go to Section 3 &rarr;</a>
       </h2>
       <ul class="resource-list">
-        <li class="resource-item placeholder">
-          <div class="resource-title">[組員 3 請貼上 5 筆附註資源 — 建議含 DnCNN / Restormer 等原始技術論文]</div>
+        <li class="resource-item">
+          <div class="resource-title">1. Beyond a Gaussian Denoiser: Residual Learning of Deep CNN for Image Denoising</div>
           <div class="resource-meta">
-            <strong>Author/Org:</strong> [作者或機構] &nbsp;|&nbsp;
-            <strong>Type &amp; Year:</strong> [類型與年份] &nbsp;|&nbsp;
-            <strong>DOI / URL:</strong> 尚未提供
+            <strong>Author/Org:</strong> Kai Zhang, Wangmeng Zuo, Yunjin Chen, Deyu Meng, and Lei Zhang (IEEE Transactions on Image Processing) &nbsp;|&nbsp;
+            <strong>Type &amp; Year:</strong> Peer-Reviewed Scientific Publication (2017) &nbsp;|&nbsp;
+            <strong>DOI / URL:</strong> <a href="https://doi.org/10.1109/TIP.2017.2662206" target="_blank" rel="noopener">https://doi.org/10.1109/TIP.2017.2662206</a>
           </div>
-          <p><strong>Concept Supported:</strong> [此資源支持的具體概念]</p>
-          <p><strong>Why Open It:</strong> [推薦學習者點開閱讀的理由]</p>
+          <p><strong>Concept Supported:</strong> Residual learning CNNs (DnCNN), blind Gaussian denoising, and general restoration tasks.</p>
+          <p><strong>Why Open It:</strong> Explains how predicting residual noise stabilizes training and allows a single CNN architecture to support denoising, super-resolution, and JPEG deblocking.</p>
+        </li>
+        <li class="resource-item">
+          <div class="resource-title">2. Restormer: Efficient Transformer for High-Resolution Image Restoration</div>
+          <div class="resource-meta">
+            <strong>Author/Org:</strong> Syed Waqas Zamir, Aditya Arora, Salman Khan, Munawar Hayat, Fahad Shahbaz Khan, and Ming-Hsuan Yang (CVPR) &nbsp;|&nbsp;
+            <strong>Type &amp; Year:</strong> Peer-Reviewed Conference Paper (2022) &nbsp;|&nbsp;
+            <strong>DOI / URL:</strong> <a href="https://doi.org/10.1109/CVPR52688.2022.00564" target="_blank" rel="noopener">https://doi.org/10.1109/CVPR52688.2022.00564</a>
+          </div>
+          <p><strong>Concept Supported:</strong> Modern deep image restoration across image denoising, motion/defocus deblurring, and super-resolution.</p>
+          <p><strong>Why Open It:</strong> Shows how high-resolution restoration architectures capture long-range image context while staying computationally tractable across multiple restoration tasks.</p>
+        </li>
+        <li class="resource-item">
+          <div class="resource-title">3. Simple Baselines for Image Restoration (NAFNet)</div>
+          <div class="resource-meta">
+            <strong>Author/Org:</strong> Liangyu Chen, Xiaojie Chu, Xiangyu Zhang, and Jian Sun (ECCV / arXiv) &nbsp;|&nbsp;
+            <strong>Type &amp; Year:</strong> Technical Paper / Research Preprint (2022) &nbsp;|&nbsp;
+            <strong>DOI / URL:</strong> <a href="https://arxiv.org/abs/2204.04676" target="_blank" rel="noopener">https://arxiv.org/abs/2204.04676</a>
+          </div>
+          <p><strong>Concept Supported:</strong> Streamlined CNN restoration design and efficiency trade-offs in denoising and deblurring.</p>
+          <p><strong>Why Open It:</strong> Provides a clear empirical comparison of restoration blocks and demonstrates that clean architectural design can achieve strong denoising and deblurring performance with lower complexity.</p>
+        </li>
+        <li class="resource-item">
+          <div class="resource-title">4. DnCNN Official Project Repository</div>
+          <div class="resource-meta">
+            <strong>Author/Org:</strong> Kai Zhang (cszn / DnCNN on GitHub) &nbsp;|&nbsp;
+            <strong>Type &amp; Year:</strong> Authoritative Code &amp; Documentation Repository (2017&ndash;present) &nbsp;|&nbsp;
+            <strong>DOI / URL:</strong> <a href="https://github.com/cszn/DnCNN" target="_blank" rel="noopener">https://github.com/cszn/DnCNN</a>
+          </div>
+          <p><strong>Concept Supported:</strong> Practical implementation and task setup for CNN-based image denoising and restoration.</p>
+          <p><strong>Why Open It:</strong> Students can inspect how residual learning and training configurations are structured in practice and trace how denoising models connect to broader restoration frameworks.</p>
+        </li>
+        <li class="resource-item">
+          <div class="resource-title">5. PyTorch Vision Models &amp; Pretrained Weights Documentation</div>
+          <div class="resource-meta">
+            <strong>Author/Org:</strong> PyTorch Contributors (PyTorch Foundation) &nbsp;|&nbsp;
+            <strong>Type &amp; Year:</strong> Official Framework Documentation (2024&ndash;2026) &nbsp;|&nbsp;
+            <strong>DOI / URL:</strong> <a href="https://pytorch.org/vision/stable/models.html" target="_blank" rel="noopener">https://pytorch.org/vision/stable/models.html</a>
+          </div>
+          <p><strong>Concept Supported:</strong> Pretrained vision models, learned representations, and inference workflows.</p>
+          <p><strong>Why Open It:</strong> Helps learners understand how pretrained neural network weights are organized, loaded for inference, and reused rather than training every model from scratch.</p>
         </li>
       </ul>
     </section>

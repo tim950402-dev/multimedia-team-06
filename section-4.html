@@ -150,4 +150,319 @@
       padding: 1rem;
       background: #f8fafc;
       border: 1px solid var(--border);
-      border-radius: 8px
+      border-radius: 8px;
+      text-align: center;
+    }
+    figcaption {
+      margin-top: 0.75rem;
+      font-size: 0.88rem;
+      color: var(--muted);
+      text-align: left;
+    }
+    .resource-item {
+      border-left: 4px solid var(--accent);
+      background: #f8fafc;
+      padding: 0.95rem 1.15rem;
+      margin-bottom: 1rem;
+      border-radius: 0 6px 6px 0;
+    }
+    .resource-item h3 {
+      margin: 0 0 0.4rem 0;
+      font-size: 1.05rem;
+      color: var(--primary);
+    }
+    .resource-meta {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      font-size: 0.92rem;
+    }
+    .resource-meta li {
+      margin-bottom: 0.3rem;
+    }
+    .callout {
+      background: var(--highlight-bg);
+      border: 1px solid #bfdbfe;
+      border-radius: 8px;
+      padding: 1.1rem 1.25rem;
+      margin-top: 0.75rem;
+      font-size: 0.94rem;
+    }
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+
+  <nav aria-label="Site Navigation">
+    <div class="nav-container">
+      <div class="nav-brand">Topic #2: Multimedia Denoising &amp; Restoration</div>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="section-1.html">1. Noise</a>
+        <a href="section-2.html">2. Traditional Image</a>
+        <a href="section-3.html">3. AI Image</a>
+        <a href="section-4.html" class="active">4. Audio</a>
+        <a href="section-5.html">5. Video</a>
+        <a href="section-6.html">6. Quality &amp; Apps</a>
+        <a href="resources.html">Resources</a>
+        <a href="contributions.html">Team</a>
+      </div>
+    </div>
+  </nav>
+
+  <header>
+    <div class="header-inner">
+      <span class="badge">Topic #2 &bull; Section 4 of 6</span>
+      <h1>Audio Noise Reduction</h1>
+      <div class="meta-bar">
+        <strong>Author:</strong> 黃柏鈞 (Bo-Chun Huang) &nbsp;|&nbsp;
+        <strong>Student ID:</strong> 1140450 &nbsp;|&nbsp;
+        <strong>Course:</strong> Introduction to Multimedia Communications
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. Overview & Time-Frequency Representations -->
+    <section class="card">
+      <h2>1. Overview: Time&ndash;Frequency Representations &amp; Speech Enhancement</h2>
+      <p>
+        <strong>Audio noise reduction</strong> (often referred to as speech enhancement when targeting human voice) aims to suppress unwanted background interference&mdash;such as stationary ambient hum, wind, or electronic hiss introduced during capture (see
+        <a href="section-1.html" class="inline-link">Section 1: Multimedia Noise and Degradation</a>)&mdash;while preserving speech intelligibility and natural timbre. Because speech and background noise overlap heavily in the <strong>time domain</strong>, modern audio enhancement typically converts signals into a <strong>time&ndash;frequency representation</strong> using the Short-Time Fourier Transform (STFT) so that noise energy can be estimated and attenuated across individual frequency bins.
+      </p>
+    </section>
+
+    <!-- 2. Core Techniques & Pipeline -->
+    <section class="card">
+      <h2>2. Core Techniques: Gating, Spectral Subtraction, Wiener &amp; Neural Enhancement</h2>
+      <p>Although audio enhancement systems all aim to improve signal-to-noise ratio (SNR), different approaches operate in distinct domains and balance noise suppression against speech distortion differently:</p>
+      <ul class="method-list">
+        <li>
+          <strong>Noise Gating:</strong> Operates primarily on time-domain signal amplitude, muting or attenuating audio segments whenever the level drops below a set threshold during speech pauses.
+        </li>
+        <li>
+          <strong>Spectral Subtraction:</strong> Estimates the average background noise magnitude spectrum during non-speech frames via STFT and subtracts it from the noisy spectrum, though aggressive subtraction can leave isolated tonal peaks perceived as &ldquo;musical noise.&rdquo;
+        </li>
+        <li>
+          <strong>Wiener Filtering:</strong> Applies an optimal frequency-dependent minimum mean-square error (MMSE) gain based on the estimated SNR, smoothly attenuating noisy frequency bands while reducing harsh distortion.
+        </li>
+        <li>
+          <strong>Neural &amp; Hybrid Speech Enhancement:</strong> Uses learned time&ndash;frequency masks or lightweight recurrent/convolutional networks (such as RNNoise) to suppress non-stationary real-world noises like keyboard clicks and traffic.
+        </li>
+      </ul>
+
+      <!-- Self-created SVG Restoration Pipeline Diagram -->
+      <figure>
+        <svg viewBox="0 0 880 265" width="100%" role="img" aria-label="Audio noise reduction pipeline diagram from noisy input to enhanced speech">
+          <rect x="0" y="0" width="880" height="265" rx="8" fill="#ffffff"/>
+          <text x="440" y="28" text-anchor="middle" font-size="16" font-weight="bold" fill="#1e3a5f">
+            Audio Noise Reduction Pipeline (STFT Spectral Processing &amp; Reconstruction)
+          </text>
+
+          <!-- Box 1: Noisy Audio Input -->
+          <rect x="24" y="62" width="175" height="115" rx="8" fill="#fef2f2" stroke="#f87171" stroke-width="1.5"/>
+          <text x="111" y="88" text-anchor="middle" font-size="13" font-weight="bold" fill="#991b1b">1. Noisy Audio</text>
+          <text x="111" y="112" text-anchor="middle" font-size="11" fill="#7f1d1d">&bull; Time-domain x[n]</text>
+          <text x="111" y="130" text-anchor="middle" font-size="11" fill="#7f1d1d">&bull; Ambient hum / hiss</text>
+          <text x="111" y="148" text-anchor="middle" font-size="11" fill="#7f1d1d">&bull; Overlapping speech</text>
+
+          <!-- Arrow 1 -->
+          <line x1="199" y1="120" x2="242" y2="120" stroke="#475569" stroke-width="2"/>
+          <polygon points="242,115 252,120 242,125" fill="#475569"/>
+
+          <!-- Box 2: Framing & STFT -->
+          <rect x="252" y="52" width="215" height="135" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.8"/>
+          <text x="359" y="78" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e3a8a">2. Time&ndash;Frequency Analysis</text>
+          <text x="359" y="100" text-anchor="middle" font-size="11" fill="#1e40af">Windowing &amp; STFT X(k, m)</text>
+          <rect x="270" y="112" width="179" height="60" rx="6" fill="#ffffff" stroke="#93c5fd"/>
+          <text x="359" y="133" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e3a5f">Noise Estimation &amp; Gain</text>
+          <text x="359" y="152" text-anchor="middle" font-size="10.5" fill="#475569">Spectral subtraction, Wiener</text>
+          <text x="359" y="166" text-anchor="middle" font-size="10.5" fill="#475569">gain, or neural band masking</text>
+
+          <!-- Arrow 2 -->
+          <line x1="467" y1="120" x2="510" y2="120" stroke="#475569" stroke-width="2"/>
+          <polygon points="510,115 520,120 510,125" fill="#475569"/>
+
+          <!-- Box 3: Spectral Attenuation -->
+          <rect x="520" y="62" width="165" height="115" rx="8" fill="#fefce8" stroke="#eab308" stroke-width="1.5"/>
+          <text x="602" y="88" text-anchor="middle" font-size="13" font-weight="bold" fill="#854d0e">3. Attenuation</text>
+          <text x="602" y="112" text-anchor="middle" font-size="11" fill="#713f12">Suppress noise floor</text>
+          <text x="602" y="130" text-anchor="middle" font-size="11" fill="#713f12">Preserve speech formants</text>
+          <text x="602" y="148" text-anchor="middle" font-size="11" fill="#713f12">Avoid musical noise</text>
+
+          <!-- Arrow 3 -->
+          <line x1="685" y1="120" x2="725" y2="120" stroke="#475569" stroke-width="2"/>
+          <polygon points="725,115 735,120 725,125" fill="#475569"/>
+
+          <!-- Box 4: ISTFT Output -->
+          <rect x="735" y="62" width="122" height="115" rx="8" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.5"/>
+          <text x="796" y="88" text-anchor="middle" font-size="13" font-weight="bold" fill="#166534">4. Output</text>
+          <text x="796" y="114" text-anchor="middle" font-size="11" fill="#14532d">ISTFT &amp; OLA</text>
+          <text x="796" y="132" text-anchor="middle" font-size="11" fill="#14532d">Enhanced speech</text>
+          <text x="796" y="150" text-anchor="middle" font-size="11" fill="#14532d">signal y[n]</text>
+
+          <!-- Bottom Bar -->
+          <rect x="24" y="205" width="833" height="40" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/>
+          <text x="440" y="230" text-anchor="middle" font-size="11.5" fill="#334155">
+            Analysis Phase: Converts time frames to frequency bins &rarr; Synthesis Phase: Applies gain mask and reconstructs waveform via ISTFT.
+          </text>
+        </svg>
+        <figcaption>
+          <strong>Figure 1:</strong> Conceptual workflow of audio noise reduction from noisy time-domain input through STFT spectral processing to enhanced speech reconstruction. <em>(Original diagram created by Bo-Chun Huang, 2026, synthesized from Boll, IEEE TASSP 1979 and Valin, IEEE MMSP 2018.)</em>
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- 3. Structured Technique Comparison -->
+    <section class="card">
+      <h2>3. Comparison of Audio Noise Reduction Techniques</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Technique</th>
+              <th>Domain &amp; Mechanism</th>
+              <th>Strengths</th>
+              <th>Limitations &amp; Artifacts</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Noise Gating</strong></td>
+              <td>Time domain; attenuates signal below an amplitude threshold</td>
+              <td>Very low latency and minimal computation; effective during silent pauses</td>
+              <td>Cannot remove background noise occurring simultaneously while speaking</td>
+            </tr>
+            <tr>
+              <td><strong>Spectral Subtraction</strong></td>
+              <td>Frequency domain (STFT); subtracts estimated noise magnitude spectrum</td>
+              <td>Computationally efficient for steady, stationary background noise</td>
+              <td>Over-subtraction causes random tonal residual artifacts (&ldquo;musical noise&rdquo;)</td>
+            </tr>
+            <tr>
+              <td><strong>Wiener Filtering</strong></td>
+              <td>Frequency domain (STFT); applies SNR-based MMSE optimal gain</td>
+              <td>Smoother spectral attenuation with noticeably less musical noise</td>
+              <td>Requires accurate noise/speech power tracking; may muffle high frequencies</td>
+            </tr>
+            <tr>
+              <td><strong>Neural / Hybrid Enhancement</strong></td>
+              <td>Time or time&ndash;frequency domain; learned spectral masks or waveform mapping</td>
+              <td>Handles non-stationary noise (e.g., traffic, keyboard clicks) effectively</td>
+              <td>Higher compute cost; risk of speech distortion in unseen acoustic environments</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 4. Real-World Applications -->
+    <section class="card">
+      <h2>4. Real-World Applications</h2>
+      <ol class="app-list">
+        <li>
+          <strong>Real-Time Video Conferencing &amp; VoIP Calls:</strong> Online meeting platforms and voice communication tools combine noise gating, spectral/Wiener filtering, and lightweight neural suppressors (such as RNNoise) to suppress fan hum, keyboard typing, and room noise with minimal algorithmic delay (Valin, 2018; ITU-T P.863).
+        </li>
+        <li>
+          <strong>Hearing Aids &amp; Mobile Voice Assistants:</strong> Assistive listening devices and smart microphones rely on subband speech enhancement in the time&ndash;frequency domain to improve speech intelligibility in noisy cafes or street environments while maintaining low power consumption (Boll, 1979; Berkani, 2006).
+        </li>
+      </ol>
+      <p>
+        How enhanced speech quality is benchmarked&mdash;including objective perceptual metrics such as PESQ, POLQA, and STOI and their evaluation limits&mdash;is examined further in
+        <a href="section-6.html" class="inline-link">Section 6: Restoration Quality and Applications</a>.
+      </p>
+    </section>
+
+    <!-- 5. Curated External Resources -->
+    <section class="card">
+      <h2>5. Curated External Resources &amp; Annotations</h2>
+
+      <div class="resource-item">
+        <h3>1. Suppression of Acoustic Noise in Speech Using Spectral Subtraction</h3>
+        <ul class="resource-meta">
+          <li><strong>(a) Author / Organization:</strong> Steven F. Boll (IEEE Transactions on Acoustics, Speech, and Signal Processing)</li>
+          <li><strong>(b) Resource Type &amp; Year:</strong> Peer-Reviewed Scientific Publication (1979)</li>
+          <li><strong>(c) DOI / URL:</strong> <a href="https://doi.org/10.1109/TASSP.1979.1163209" target="_blank" rel="noopener">https://doi.org/10.1109/TASSP.1979.1163209</a></li>
+          <li><strong>(d) Concept Supported:</strong> Classical STFT-based spectral subtraction for stationary background noise.</li>
+          <li><strong>(e) Why Learners Should Open It:</strong> This foundational paper derives how noise spectra are estimated during speech pauses and explains the core trade-off between noise suppression and residual distortion.</li>
+        </ul>
+      </div>
+
+      <div class="resource-item">
+        <h3>2. Combined Spectral Subtraction and Wiener Filter</h3>
+        <ul class="resource-meta">
+          <li><strong>(a) Author / Organization:</strong> D. Berkani (ISCCSP / EURASIP)</li>
+          <li><strong>(b) Resource Type &amp; Year:</strong> Peer-Reviewed Conference Paper (2006)</li>
+          <li><strong>(c) DOI / URL:</strong> <a href="https://www.eurasip.org/Proceedings/Ext/ISCCSP2006/defevent/papers/cr1078.pdf" target="_blank" rel="noopener">https://www.eurasip.org/Proceedings/Ext/ISCCSP2006/defevent/papers/cr1078.pdf</a></li>
+          <li><strong>(d) Concept Supported:</strong> Combining spectral subtraction with Wiener gain smoothing to suppress musical noise.</li>
+          <li><strong>(e) Why Learners Should Open It:</strong> It directly compares spectral subtraction and Wiener filtering, helping learners understand why hybrid frequency-domain gains sound more natural.</li>
+        </ul>
+      </div>
+
+      <div class="resource-item">
+        <h3>3. A Hybrid DSP/Deep Learning Approach to Real-Time Full-Band Speech Enhancement (RNNoise)</h3>
+        <ul class="resource-meta">
+          <li><strong>(a) Author / Organization:</strong> Jean-Marc Valin (IEEE International Workshop on Multimedia Signal Processing / arXiv)</li>
+          <li><strong>(b) Resource Type &amp; Year:</strong> Technical Paper (2018)</li>
+          <li><strong>(c) DOI / URL:</strong> <a href="https://arxiv.org/abs/1709.08243" target="_blank" rel="noopener">https://arxiv.org/abs/1709.08243</a></li>
+          <li><strong>(d) Concept Supported:</strong> Bridging classical pitch/band filtering with modern real-time neural speech enhancement.</li>
+          <li><strong>(e) Why Learners Should Open It:</strong> It demonstrates how classical signal processing concepts (Bark-scale frequency bands and gain filtering) remain essential in modern real-time audio tools.</li>
+        </ul>
+      </div>
+
+      <div class="resource-item">
+        <h3>4. Perceptual Objective Listening Quality Prediction (POLQA)</h3>
+        <ul class="resource-meta">
+          <li><strong>(a) Author / Organization:</strong> International Telecommunication Union (ITU-T Recommendation P.863)</li>
+          <li><strong>(b) Resource Type &amp; Year:</strong> Authoritative Technical Standard (2018)</li>
+          <li><strong>(c) DOI / URL:</strong> <a href="https://www.itu.int/rec/T-REC-P.863" target="_blank" rel="noopener">https://www.itu.int/rec/T-REC-P.863</a></li>
+          <li><strong>(d) Concept Supported:</strong> Standardized speech quality evaluation after noise reduction and transmission.</li>
+          <li><strong>(e) Why Learners Should Open It:</strong> It provides an authoritative telecommunications standard showing how enhanced speech quality is benchmarked in real communication networks.</li>
+        </ul>
+      </div>
+
+      <div class="resource-item">
+        <h3>5. RNNoise: Learning Noise Suppression Interactive Demo</h3>
+        <ul class="resource-meta">
+          <li><strong>(a) Author / Organization:</strong> Xiph.Org Foundation (Jean-Marc Valin)</li>
+          <li><strong>(b) Resource Type &amp; Year:</strong> Interactive Technical Demo &amp; Documentation (2018&ndash;present)</li>
+          <li><strong>(c) DOI / URL:</strong> <a href="https://jmvalin.ca/demo/rnnoise/" target="_blank" rel="noopener">https://jmvalin.ca/demo/rnnoise/</a></li>
+          <li><strong>(d) Concept Supported:</strong> Audible comparison of noisy speech versus real-time spectral band noise suppression.</li>
+          <li><strong>(e) Why Learners Should Open It:</strong> Learners can listen directly to before-and-after audio samples and inspect how spectral band gains behave on real noisy recordings.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 6. Reflection & AI/Source Statement -->
+    <section class="card">
+      <h2>6. Learning Reflection &amp; AI / Source Use</h2>
+      <ul>
+        <li>
+          <strong>Key Learning Points:</strong> Audio noise reduction relies heavily on time&ndash;frequency representations (STFT) to separate speech formants from overlapping background interference, while adaptive gain methods like Wiener filtering and hybrid neural models outperform rigid cutoffs.
+        </li>
+        <li>
+          <strong>Limitation / Misconception:</strong> A common misconception is that stronger noise attenuation always produces clearer speech. In practice, over-suppressing frequency bins in spectral subtraction introduces &ldquo;musical noise&rdquo; and muffles consonant clarity; additionally, single-microphone methods struggle when sudden non-stationary noises overlap directly with speech frequencies.
+        </li>
+        <li>
+          <strong>Verified Claim:</strong> As established in Boll (<em>IEEE TASSP</em>, 1979) and Berkani (2006), estimating noise spectra during non-speech pauses enables effective attenuation of stationary background noise, whereas incorporating SNR-dependent Wiener gain smoothing significantly reduces residual musical noise artifacts.
+        </li>
+      </ul>
+
+      <div class="callout">
+        <strong>AI and Source Use Statement:</strong> Generative AI was used to help structure the webpage layout to match the team design, refine English explanations, and generate the inline SVG pipeline diagram. All technical principles, algorithm comparisons, and external links were verified against the cited primary sources (Boll, 1979; Berkani, 2006; Valin, 2018; ITU-T P.863) before publishing.
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Topic #2: Multimedia Denoising and Restoration &bull; Section 4 Authored by 黃柏鈞 (Bo-Chun Huang, 1140450)
+  </footer>
+
+</body>
+</html>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>4. Audio Noise Reduction | Topic #2: Multimedia Denoising and Restoration</title>
+  <title>Multimedia Learning Hub | Topic #2: Multimedia Denoising and Restoration</title>
   <style>
     :root {
       --bg: #f8fafc;
@@ -131,36 +131,112 @@
       margin: 0.65rem 0;
     }
 
-    p a {
-      color: var(--primary);
-      font-weight: 600;
-      text-decoration: none;
+    ul.objectives {
+      margin: 0.75rem 0 0;
+      padding-left: 1.35rem;
     }
 
-    p a:hover {
-      text-decoration: underline;
+    ul.objectives li {
+      margin-bottom: 0.5rem;
     }
 
-    figure {
-      margin: 1.25rem 0;
-      padding: 1.15rem;
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .section-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: #f8fafc;
       border: 1px solid var(--border);
       border-radius: 8px;
-      background-color: #f8fafc;
-      text-align: center;
+      padding: 1.15rem 1.2rem;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
     }
 
-    svg {
-      max-width: 100%;
-      height: auto;
-      display: block;
-      margin: 0 auto 0.75rem auto;
+    .section-card:hover {
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.1);
+      transform: translateY(-2px);
     }
 
-    figcaption {
+    .card-num {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--primary);
+      margin-bottom: 0.25rem;
+    }
+
+    .section-card h3 {
+      margin: 0 0 0.45rem;
+      font-size: 1.06rem;
+      color: #0f172a;
+    }
+
+    .section-card p {
+      margin: 0 0 0.85rem;
       font-size: 0.9rem;
       color: var(--muted);
-      text-align: left;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      padding-top: 0.6rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .card-author {
+      color: #334155;
+      font-weight: 600;
+    }
+
+    .card-cta {
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .hub-links {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .hub-btn {
+      display: block;
+      background: var(--primary-light);
+      border: 1px solid #bfdbfe;
+      border-radius: 8px;
+      padding: 1rem 1.2rem;
+      text-decoration: none;
+      color: #1e3a8a;
+      transition: background 0.15s ease;
+    }
+
+    .hub-btn:hover {
+      background: #dbeafe;
+    }
+
+    .hub-btn strong {
+      display: block;
+      font-size: 1.02rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .hub-btn span {
+      font-size: 0.88rem;
+      color: #334155;
     }
 
     .table-wrap {
@@ -178,7 +254,6 @@
       border: 1px solid var(--border);
       padding: 0.65rem 0.75rem;
       text-align: left;
-      vertical-align: top;
     }
 
     th {
@@ -187,22 +262,13 @@
       font-weight: 700;
     }
 
-    ol, ul {
-      padding-left: 1.35rem;
-      margin: 0.75rem 0 0;
-    }
-
-    li {
-      margin-bottom: 0.65rem;
-    }
-
-    li a {
+    td a {
       color: var(--primary);
+      font-weight: 600;
       text-decoration: none;
-      word-break: break-all;
     }
 
-    li a:hover {
+    td a:hover {
       text-decoration: underline;
     }
 
@@ -217,30 +283,28 @@
 </head>
 <body>
 
-  <!-- 1. Title and ownership (Matches index.html design) -->
   <header>
     <div class="header-inner">
-      <div class="topic-tag">EEB322 Final Group Project &bull; Group [6] &bull; Section 4</div>
-      <h1>4. Audio Noise Reduction</h1>
+      <div class="topic-tag">EEB322 Final Group Project &bull; Group [6]</div>
+      <h1>Multimedia Denoising and Restoration</h1>
       <p class="subtitle">
-        Time–frequency representations, spectral subtraction, Wiener filtering, noise gating, and speech enhancement workflows.
+        An educational hub exploring how degradation in images, audio, and video is reduced while preserving useful signal information and perceptual quality.
       </p>
       <p class="meta-line">
-        <strong>Author &amp; Student ID:</strong> 黃柏鈞 (1140450) &nbsp;|&nbsp;
-        <strong>Topic #2:</strong> Multimedia Denoising and Restoration &nbsp;|&nbsp;
+        <strong>Course:</strong> EEB322 Introduction to Multimedia Communications &nbsp;|&nbsp;
+        <strong>Topic #2</strong> &nbsp;|&nbsp;
         <strong>Platform:</strong> GitHub Pages
       </p>
     </div>
   </header>
 
-  <!-- Sticky Navigation Bar (Matches index.html) -->
   <nav aria-label="Site navigation">
     <ul class="nav-list">
-      <li><a href="index.html">Home</a></li>
+      <li><a href="index.html" class="active">Home</a></li>
       <li><a href="section-1.html">1. Noise &amp; Degradation</a></li>
       <li><a href="section-2.html">2. Traditional Image</a></li>
       <li><a href="section-3.html">3. AI Restoration</a></li>
-      <li><a href="section-4.html" class="active">4. Audio Reduction</a></li>
+      <li><a href="section-4.html">4. Audio Reduction</a></li>
       <li><a href="section-5.html">5. Video Restoration</a></li>
       <li><a href="section-6.html">6. Quality &amp; Applications</a></li>
       <li><a href="resources.html">Resource Library</a></li>
@@ -249,195 +313,171 @@
   </nav>
 
   <main>
-    <!-- 2. Original explanation -->
-    <section id="explanation">
-      <h2>Original Explanation: Time–Frequency Representations and Speech Enhancement</h2>
-      <p><strong>Audio noise reduction</strong> (often referred to as speech enhancement when targeting human voice) aims to suppress unwanted background interference&mdash;such as stationary ambient hum, wind, or electronic hiss introduced during capture (see <a href="section-1.html">Section 1: Multimedia Noise and Degradation</a>)&mdash;while preserving speech intelligibility and natural timbre. Because speech and noise overlap in the <strong>time domain</strong>, modern audio enhancement typically converts signals into a <strong>time-frequency representation</strong> using the Short-Time Fourier Transform (STFT) so that noise energy can be estimated and attenuated across individual frequency bins.</p>
-      <p>Three foundational techniques illustrate how this trade-off works. <strong>Noise gating</strong> operates primarily on signal amplitude, muting or attenuating audio segments whenever the level drops below a set threshold during speech pauses. <strong>Spectral subtraction</strong> estimates the average background noise spectrum during non-speech frames and subtracts it from the noisy spectrum, though aggressive subtraction can leave isolated spectral peaks perceived as &ldquo;musical noise.&rdquo; <strong>Wiener filtering</strong> applies an optimal frequency-dependent gain based on the estimated signal-to-noise ratio (SNR), smoothly attenuating noisy frequency bands while reducing harsh distortion.</p>
+
+    <!-- 1. Project Overview & Learning Objectives -->
+    <section id="objectives">
+      <h2>Project Overview &amp; Learning Objectives</h2>
+      <p>
+        Real-world multimedia signals are rarely captured or transmitted without distortion. Sensor limitations, low-light acquisition, background acoustics, motion blur, and lossy compression constantly degrade digital media. This learning hub guides learners from the physical origins of multimedia noise through classical filtering, deep-learning restoration, audio/video enhancement, and objective quality evaluation.
+      </p>
+      <ul class="objectives">
+        <li><strong>Identify degradation sources:</strong> Distinguish Gaussian, impulse, sensor, and acoustic noise, as well as blur and compression artifacts.</li>
+        <li><strong>Compare classical and AI restoration:</strong> Understand how spatial filters balance smoothing against detail preservation, and how learned priors advance image restoration.</li>
+        <li><strong>Understand modality-specific techniques:</strong> Explore time–frequency audio enhancement and spatial-temporal consistency in video restoration.</li>
+        <li><strong>Evaluate restoration quality critically:</strong> Select appropriate visual and audio metrics (MSE, PSNR, SSIM, LPIPS, PESQ, STOI) while recognizing their documented limitations.</li>
+      </ul>
     </section>
 
-    <!-- 3. Student-created illustration (Built-in SVG Diagrams - No external image files required) -->
-    <section id="illustration">
-      <h2>Student-Created Illustrations</h2>
-      
-      <!-- Figure 1: Workflow Diagram -->
-      <figure>
-        <svg viewBox="0 0 800 180" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
-            </marker>
-          </defs>
-          <!-- Boxes -->
-          <rect x="15" y="45" width="145" height="75" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
-          <text x="87" y="78" font-size="13" font-weight="bold" text-anchor="middle" fill="#0f172a">Noisy Audio Input</text>
-          <text x="87" y="98" font-size="11" text-anchor="middle" fill="#475569">(Time Domain x[n])</text>
+    <!-- 2. Section Navigation Cards -->
+    <section id="navigation">
+      <h2>Explore the Technical Sections</h2>
+      <div class="card-grid">
 
-          <line x1="160" y1="82" x2="195" y2="82" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+        <a href="section-1.html" class="section-card">
+          <div>
+            <div class="card-num">Section 1</div>
+            <h3>Multimedia Noise and Degradation</h3>
+            <p>Gaussian, impulse, sensor, and audio noise; blur and compression artifacts; acquisition and transmission causes.</p>
+          </div>
+          <div class="card-footer">
+            <span class="card-author">鄭國志</span>
+            <span class="card-cta">Read &rarr;</span>
+          </div>
+        </a>
 
-          <rect x="200" y="45" width="145" height="75" rx="8" fill="#fefce8" stroke="#ca8a04" stroke-width="2"/>
-          <text x="272" y="78" font-size="13" font-weight="bold" text-anchor="middle" fill="#0f172a">Framing &amp; STFT</text>
-          <text x="272" y="98" font-size="11" text-anchor="middle" fill="#475569">(Time-Frequency X(k,m))</text>
+        <a href="section-2.html" class="section-card">
+          <div>
+            <div class="card-num">Section 2</div>
+            <h3>Traditional Image Denoising</h3>
+            <p>Mean, Gaussian, median, bilateral, and non-local means filtering; trade-offs between noise smoothing and edge retention.</p>
+          </div>
+          <div class="card-footer">
+            <span class="card-author">張凱傑</span>
+            <span class="card-cta">Read &rarr;</span>
+          </div>
+        </a>
 
-          <line x1="345" y1="82" x2="380" y2="82" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+        <a href="section-3.html" class="section-card">
+          <div>
+            <div class="card-num">Section 3</div>
+            <h3>AI-Based Image Restoration</h3>
+            <p>CNN and pretrained image denoisers, learned priors, and differences among denoising, deblurring, and super-resolution.</p>
+          </div>
+          <div class="card-footer">
+            <span class="card-author">蘇泓謙</span>
+            <span class="card-cta">Read &rarr;</span>
+          </div>
+        </a>
 
-          <rect x="385" y="30" width="190" height="105" rx="8" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>
-          <text x="480" y="58" font-size="13" font-weight="bold" text-anchor="middle" fill="#0f172a">Noise Estimation &amp; Gain</text>
-          <text x="480" y="78" font-size="11" text-anchor="middle" fill="#1e293b">&bull; Spectral Subtraction</text>
-          <text x="480" y="96" font-size="11" text-anchor="middle" fill="#1e293b">&bull; Wiener Filtering / Neural Mask</text>
-          <text x="480" y="114" font-size="11" text-anchor="middle" fill="#475569">(Attenuate Noise Bins)</text>
+        <a href="section-4.html" class="section-card">
+          <div>
+            <div class="card-num">Section 4</div>
+            <h3>Audio Noise Reduction</h3>
+            <p>Time–frequency representations, spectral subtraction, Wiener filtering, noise gating, and speech enhancement workflows.</p>
+          </div>
+          <div class="card-footer">
+            <span class="card-author">黃柏鈞</span>
+            <span class="card-cta">Read &rarr;</span>
+          </div>
+        </a>
 
-          <line x1="575" y1="82" x2="610" y2="82" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+        <a href="section-5.html" class="section-card">
+          <div>
+            <div class="card-num">Section 5</div>
+            <h3>Video Denoising and Restoration</h3>
+            <p>Temporal correlation, spatial-temporal processing, motion alignment, and preventing temporal flicker across frames.</p>
+          </div>
+          <div class="card-footer">
+            <span class="card-author">張富陽</span>
+            <span class="card-cta">Read &rarr;</span>
+          </div>
+        </a>
 
-          <rect x="615" y="45" width="165" height="75" rx="8" fill="#faf5ff" stroke="#7e22ce" stroke-width="2"/>
-          <text x="697" y="78" font-size="13" font-weight="bold" text-anchor="middle" fill="#0f172a">ISTFT &amp; Overlap-Add</text>
-          <text x="697" y="98" font-size="11" text-anchor="middle" fill="#475569">(Enhanced Speech y[n])</text>
-        </svg>
-        <figcaption><strong>Figure 1.</strong> End-to-end audio noise reduction workflow from time-domain input through STFT spectral processing to enhanced audio reconstruction. Created by 黃柏鈞 (1140450).</figcaption>
-      </figure>
+        <a href="section-6.html" class="section-card">
+          <div>
+            <div class="card-num">Section 6</div>
+            <h3>Restoration Quality and Applications</h3>
+            <p>MSE, PSNR, SSIM, LPIPS, PESQ, and STOI metrics, documented evaluation limitations, and real-world restoration cases.</p>
+          </div>
+          <div class="card-footer">
+            <span class="card-author">劉冠廷</span>
+            <span class="card-cta">Read &rarr;</span>
+          </div>
+        </a>
 
-      <!-- Figure 2: Comparison Diagram -->
-      <figure>
-        <svg viewBox="0 0 800 210" xmlns="http://www.w3.org/2000/svg">
-          <!-- Panel 1: Noisy -->
-          <rect x="20" y="20" width="235" height="155" rx="6" fill="#fff" stroke="#cbd5e1"/>
-          <text x="137" y="40" font-size="12" font-weight="bold" text-anchor="middle" fill="#0f172a">1. Noisy Speech Spectrum</text>
-          <line x1="35" y1="145" x2="240" y2="145" stroke="#64748b"/>
-          <line x1="35" y1="50" x2="35" y2="145" stroke="#64748b"/>
-          <path d="M 35 120 L 55 117 L 75 121 L 95 72 L 115 118 L 135 58 L 155 119 L 175 82 L 195 120 L 215 116 L 235 119" fill="none" stroke="#dc2626" stroke-width="2"/>
-          <text x="137" y="163" font-size="10" text-anchor="middle" fill="#dc2626">High broadband noise floor</text>
+      </div>
 
-          <!-- Panel 2: Wiener / Balanced -->
-          <rect x="282" y="20" width="235" height="155" rx="6" fill="#fff" stroke="#cbd5e1"/>
-          <text x="400" y="40" font-size="12" font-weight="bold" text-anchor="middle" fill="#0f172a">2. Wiener Filtering (Balanced)</text>
-          <line x1="297" y1="145" x2="502" y2="145" stroke="#64748b"/>
-          <line x1="297" y1="50" x2="297" y2="145" stroke="#64748b"/>
-          <path d="M 297 139 L 317 138 L 337 140 L 357 75 L 377 139 L 397 61 L 417 139 L 437 85 L 457 139 L 477 138 L 497 140" fill="none" stroke="#15803d" stroke-width="2"/>
-          <text x="400" y="163" font-size="10" text-anchor="middle" fill="#15803d">Smooth noise floor, speech preserved</text>
-
-          <!-- Panel 3: Over-attenuated Musical Noise -->
-          <rect x="545" y="20" width="235" height="155" rx="6" fill="#fff" stroke="#cbd5e1"/>
-          <text x="662" y="40" font-size="12" font-weight="bold" text-anchor="middle" fill="#0f172a">3. Over-Subtraction Artifacts</text>
-          <line x1="560" y1="145" x2="765" y2="145" stroke="#64748b"/>
-          <line x1="560" y1="50" x2="560" y2="145" stroke="#64748b"/>
-          <path d="M 560 145 L 575 106 L 585 145 L 605 145 L 620 82 L 640 145 L 650 111 L 660 70 L 675 145 L 700 92 L 715 145 L 735 108 L 750 145" fill="none" stroke="#1d4ed8" stroke-width="2"/>
-          <text x="662" y="163" font-size="10" text-anchor="middle" fill="#1d4ed8">Isolated tonal spikes ("Musical Noise")</text>
-        </svg>
-        <figcaption><strong>Figure 2.</strong> Comparison of spectral magnitude across noisy speech, balanced Wiener filtering, and over-attenuated spectral subtraction showing residual tonal spikes (&ldquo;musical noise&rdquo;). Created by 黃柏鈞 (1140450).</figcaption>
-      </figure>
+      <div class="hub-links">
+        <a href="resources.html" class="hub-btn">
+          <strong>Resource Library &rarr;</strong>
+          <span>Consolidated annotated papers, technical standards, and learning references across all sections.</span>
+        </a>
+        <a href="contributions.html" class="hub-btn">
+          <strong>Team Contributions &rarr;</strong>
+          <span>Detailed record of each member's section ownership, diagrams, curation, editing, and peer review.</span>
+        </a>
+      </div>
     </section>
 
-    <!-- 4. Structured synthesis -->
-    <section id="synthesis">
-      <h2>Structured Synthesis: Audio Noise Reduction Techniques</h2>
+    <!-- 3. Team Roster -->
+    <section id="members">
+      <h2>Team Members</h2>
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>Technique</th>
-              <th>Domain &amp; Mechanism</th>
-              <th>Strengths</th>
-              <th>Limitations &amp; Artifacts</th>
-              <th>Reference Source</th>
+              <th>Section</th>
+              <th>Topic</th>
+              <th>Member Name</th>
+              <th>Student ID</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td><strong>Noise Gating</strong></td>
-              <td>Time domain; attenuates signal below an amplitude threshold</td>
-              <td>Very low latency and simple computation; effective for silent pauses</td>
-              <td>Does not remove noise occurring simultaneously while the user speaks</td>
-              <td>ITU-T P.863 / Audio engineering fundamentals</td>
+              <td><a href="section-1.html">Section 1</a></td>
+              <td>Multimedia Noise and Degradation</td>
+              <td>鄭國志</td>
+              <td>1140423</td>
             </tr>
             <tr>
-              <td><strong>Spectral Subtraction</strong></td>
-              <td>Frequency domain (STFT); subtracts estimated noise magnitude spectrum</td>
-              <td>Computationally efficient for stationary background noise</td>
-              <td>Can introduce random tonal residual artifacts (&ldquo;musical noise&rdquo;)</td>
-              <td>Boll (1979); Berkani (2006)</td>
+              <td><a href="section-2.html">Section 2</a></td>
+              <td>Traditional Image Denoising</td>
+              <td>張凱傑</td>
+              <td>1140403</td>
             </tr>
             <tr>
-              <td><strong>Wiener Filtering</strong></td>
-              <td>Frequency domain (STFT); applies SNR-based minimum mean-square error gain</td>
-              <td>Smoother attenuation with less musical noise than basic subtraction</td>
-              <td>Requires accurate noise/speech power estimation; may muffle high frequencies</td>
-              <td>Berkani (2006); Valin (2018)</td>
+              <td><a href="section-3.html">Section 3</a></td>
+              <td>AI-Based Image Restoration</td>
+              <td>蘇泓謙</td>
+              <td>1140310</td>
             </tr>
             <tr>
-              <td><strong>Neural / Deep Speech Enhancement</strong></td>
-              <td>Time or time-frequency domain; learned masks or direct waveform mapping</td>
-              <td>Handles non-stationary noise (e.g., traffic, keyboard clicks) effectively</td>
-              <td>Higher compute cost; risk of speech distortion on unseen acoustic conditions</td>
-              <td>RNNoise / Valin (2018)</td>
+              <td><a href="section-4.html">Section 4</a></td>
+              <td>Audio Noise Reduction</td>
+              <td>黃柏鈞</td>
+              <td>1140450</td>
+            </tr>
+            <tr>
+              <td><a href="section-5.html">Section 5</a></td>
+              <td>Video Denoising and Restoration</td>
+              <td>張富陽</td>
+              <td>1140427</td>
+            </tr>
+            <tr>
+              <td><a href="section-6.html">Section 6</a></td>
+              <td>Restoration Quality and Applications</td>
+              <td>劉冠廷</td>
+              <td>1140417</td>
             </tr>
           </tbody>
         </table>
       </div>
     </section>
 
-    <!-- 5. Applications -->
-    <section id="applications">
-      <h2>Real-World Applications</h2>
-      <ol>
-        <li><strong>Real-Time Video Conferencing and VoIP Calls:</strong> Online meeting platforms and voice chat tools combine noise gating, spectral/Wiener filtering, and lightweight neural suppressors (such as RNNoise) to remove fan hum, keyboard typing, and room reverberation in real time with minimal algorithmic delay (Valin, 2018; ITU-T P.863).</li>
-        <li><strong>Hearing Aids and Mobile Voice Assistants:</strong> Assistive listening devices and smart microphones rely on speech enhancement in time-frequency subbands to improve speech intelligibility in noisy cafes or street environments while keeping power consumption low (Boll, 1979; Berkani, 2006).</li>
-      </ol>
-    </section>
-
-    <!-- 6. Annotated resources -->
-    <section id="resources">
-      <h2>Annotated Resources</h2>
-      <ol>
-        <li>
-          <strong>Suppression of Acoustic Noise in Speech Using Spectral Subtraction</strong> &mdash; Steven F. Boll, <em>IEEE Transactions on Acoustics, Speech, and Signal Processing</em>, Vol. 27, No. 2, Journal Paper (1979). DOI / URL: <a href="https://doi.org/10.1109/TASSP.1979.1163209" target="_blank" rel="noopener noreferrer">https://doi.org/10.1109/TASSP.1979.1163209</a><br>
-          <em>Concept supported:</em> Classical STFT-based spectral subtraction for stationary background noise.<br>
-          <em>Why open it:</em> This foundational paper clearly derives how noise spectra are estimated during speech pauses and explains the trade-off between noise suppression and residual distortion.
-        </li>
-        <li>
-          <strong>Combined Spectral Subtraction and Wiener Filter</strong> &mdash; D. Berkani, <em>ISCCSP / EURASIP</em>, Conference Paper (2006). URL: <a href="https://www.eurasip.org/Proceedings/Ext/ISCCSP2006/defevent/papers/cr1078.pdf" target="_blank" rel="noopener noreferrer">https://www.eurasip.org/Proceedings/Ext/ISCCSP2006/defevent/papers/cr1078.pdf</a><br>
-          <em>Concept supported:</em> Combining spectral subtraction with Wiener gain smoothing to suppress musical noise.<br>
-          <em>Why open it:</em> Directly compares spectral subtraction and Wiener filtering, helping learners understand why hybrid frequency-domain gains sound more natural.
-        </li>
-        <li>
-          <strong>A Hybrid DSP/Deep Learning Approach to Real-Time Full-Band Speech Enhancement (RNNoise)</strong> &mdash; Jean-Marc Valin, <em>IEEE International Workshop on Multimedia Signal Processing (MMSP) / arXiv:1709.08243</em>, Technical Paper (2018). URL: <a href="https://arxiv.org/abs/1709.08243" target="_blank" rel="noopener noreferrer">https://arxiv.org/abs/1709.08243</a><br>
-          <em>Concept supported:</em> Bridging classical pitch/band filtering with modern real-time speech enhancement.<br>
-          <em>Why open it:</em> Demonstrates how classical signal processing concepts (Bark-scale bands and gain filtering) remain essential even in modern real-time neural audio tools.
-        </li>
-        <li>
-          <strong>Perceptual Objective Listening Quality Prediction (POLQA)</strong> &mdash; International Telecommunication Union, <em>ITU-T Recommendation P.863</em>, Technical Standard (2018). URL: <a href="https://www.itu.int/rec/T-REC-P.863" target="_blank" rel="noopener noreferrer">https://www.itu.int/rec/T-REC-P.863</a><br>
-          <em>Concept supported:</em> Standardized speech quality context after noise reduction and transmission.<br>
-          <em>Why open it:</em> Provides an authoritative telecommunications standard showing how enhanced speech quality is benchmarked in real communication networks.
-        </li>
-        <li>
-          <strong>RNNoise: Learning Noise Suppression</strong> &mdash; Xiph.Org Foundation (Jean-Marc Valin), Interactive Technical Demo &amp; Documentation. URL: <a href="https://jmvalin.ca/demo/rnnoise/" target="_blank" rel="noopener noreferrer">https://jmvalin.ca/demo/rnnoise/</a><br>
-          <em>Concept supported:</em> Audible examples of noisy speech versus real-time noise suppression.<br>
-          <em>Why open it:</em> Allows learners to listen directly to before-and-after audio samples and inspect how spectral band gains behave on real recordings.
-        </li>
-      </ol>
-    </section>
-
-    <!-- 7. Connections -->
-    <section id="connections">
-      <h2>Connections to Teammates&rsquo; Pages</h2>
-      <p>Audio noise reduction begins by diagnosing whether interference comes from stationary ambient hiss, sudden background spikes, or processing artifacts, building directly on the degradation taxonomy introduced in <a href="section-1.html">Section 1: Multimedia Noise and Degradation</a>.</p>
-      <p>Once audio is denoised, assessing whether speech intelligibility improved without introducing hollow distortion or musical noise connects to the perceptual evaluation frameworks (such as PESQ and STOI) covered in <a href="section-6.html">Section 6: Restoration Quality and Applications</a>.</p>
-    </section>
-
-    <!-- 8. Reflection -->
-    <section id="reflection">
-      <h2>Learning Reflection</h2>
-      <p>Studying audio noise reduction highlighted how essential time-frequency analysis is for separating speech from background interference. A common misconception is that stronger noise attenuation always produces clearer audio; in reality, over-suppressing frequency bins in spectral subtraction introduces &ldquo;musical noise&rdquo; and muffles consonant clarity. As shown in classical speech enhancement literature (Boll, 1979; Berkani, 2006), balancing noise suppression against speech distortion requires adaptive gain control rather than a hard cutoff. One limitation of single-microphone frequency-domain methods is that sudden, non-stationary noises overlapping with speech frequencies remain much harder to remove cleanly than steady background hum.</p>
-    </section>
-
-    <!-- 9. AI and Source Use -->
-    <section id="ai-source-use">
-      <h2>AI and Source Use</h2>
-      <p>Generative AI was used to organize the section structure, refine English wording, and generate SVG diagram layouts comparing time-domain workflows and frequency spectra. All technical definitions, algorithm comparisons, and external links (including IEEE, EURASIP, ITU-T, and Xiph.Org demo resources) were verified against the cited primary sources.</p>
-    </section>
   </main>
 
   <footer>
-    <p>Multimedia Learning Hub &mdash; Topic #2: Multimedia Denoising and Restoration | Group [6] | Section 4: 黃柏鈞 (1140450)</p>
+    <p>Multimedia Learning Hub &mdash; Topic #2: Multimedia Denoising and Restoration | Group [6]</p>
   </footer>
 
 </body>

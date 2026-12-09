@@ -1,24 +1,252 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Video Denoising and Restoration | Multimedia Denoising &amp; Restoration</title>
   <style>
     :root{--bg:#f8fafc;--surface:#fff;--text:#1e293b;--muted:#475569;--primary:#1d4ed8;--border:#e2e8f0}
-    *{box-sizing:border-box} body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
-    nav{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--border)} .nav-container{max-width:960px;margin:auto;padding:.6rem 1.25rem;display:flex;flex-wrap:wrap;gap:.5rem 1rem} nav a{color:var(--muted);text-decoration:none;font-size:.9rem;font-weight:600} nav a.active,nav a:hover{color:var(--primary)}
-    header{background:linear-gradient(135deg,#0f172a,#1e3a8a);color:#fff;padding:2rem 1.25rem} .header-inner,main,footer{max-width:960px;margin:auto} header h1{margin:.25rem 0 .5rem} main{padding:1.75rem 1.25rem 3rem}
-    section{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:1.5rem 1.75rem;margin-bottom:1.5rem} h2{margin-top:0;border-left:4px solid var(--primary);padding-left:.75rem} table{width:100%;border-collapse:collapse} th,td{border:1px solid var(--border);padding:.65rem;text-align:left} th{background:#eff6ff} footer{padding:1.25rem;text-align:center;color:var(--muted);border-top:1px solid var(--border)}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans TC",sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
+    nav{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--border)}
+    .nav-container{max-width:960px;margin:auto;padding:.6rem 1.25rem;display:flex;flex-wrap:wrap;gap:.5rem 1rem}
+    nav a{color:var(--muted);text-decoration:none;font-size:.9rem;font-weight:600}
+    nav a.active,nav a:hover{color:var(--primary)}
+    header{background:linear-gradient(135deg,#0f172a,#1e3a8a);color:#fff;padding:2rem 1.25rem}
+    .header-inner,main,footer{max-width:960px;margin:auto}
+    header h1{margin:.25rem 0 .5rem}
+    .author-badge{display:inline-block;background:rgba(255,255,255,.15);padding:.25rem .75rem;border-radius:999px;font-size:.9rem;margin-top:.25rem}
+    main{padding:1.75rem 1.25rem 3rem}
+    section{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:1.5rem 1.75rem;margin-bottom:1.5rem}
+    h2{margin-top:0;border-left:4px solid var(--primary);padding-left:.75rem}
+    h3{margin:1rem 0 .4rem;font-size:1.08rem;color:#0f172a}
+    table{width:100%;border-collapse:collapse;margin-top:.75rem;font-size:.94rem}
+    th,td{border:1px solid var(--border);padding:.65rem;text-align:left;vertical-align:top}
+    th{background:#eff6ff}
+    .figure-box{background:#f8fafc;border:1px solid var(--border);border-radius:8px;padding:1rem;text-align:center;overflow-x:auto}
+    .figure-caption{font-size:.88rem;color:var(--muted);margin-top:.75rem;text-align:left}
+    .resource-item{border-left:3px solid var(--primary);background:#f8fafc;padding:.85rem 1.1rem;margin-bottom:.9rem;border-radius:0 6px 6px 0}
+    .resource-item p{margin:.25rem 0;font-size:.93rem}
+    a{color:var(--primary)}
+    footer{padding:1.25rem;text-align:center;color:var(--muted);border-top:1px solid var(--border);font-size:.9rem}
   </style>
 </head>
 <body>
-<nav aria-label="Site navigation"><div class="nav-container"><a href="index.html">Home</a><a href="section-1.html">1. Noise</a><a href="section-2.html">2. Traditional Image</a><a href="section-3.html">3. AI Image</a><a href="section-4.html">4. Audio</a><a href="section-5.html" class="active">5. Video</a><a href="section-6.html">6. Quality</a><a href="resources.html">Resources</a><a href="contributions.html">Team</a></div></nav>
-<header><div class="header-inner"><h1>Video Denoising and Restoration</h1><p>Section 5 of 6 &nbsp;|&nbsp; Multimedia Denoising and Restoration</p></div></header>
+<nav aria-label="Site navigation">
+  <div class="nav-container">
+    <a href="index.html">Home</a>
+    <a href="section-1.html">1. Noise</a>
+    <a href="section-2.html">2. Traditional Image</a>
+    <a href="section-3.html">3. AI Image</a>
+    <a href="section-4.html">4. Audio</a>
+    <a href="section-5.html" class="active">5. Video</a>
+    <a href="section-6.html">6. Quality</a>
+    <a href="resources.html">Resources</a>
+    <a href="contributions.html">Team</a>
+  </div>
+</nav>
+
+<header>
+  <div class="header-inner">
+    <h1>Video Denoising and Restoration</h1>
+    <p>Section 5 of 6 &nbsp;|&nbsp; Multimedia Denoising and Restoration</p>
+    <div class="author-badge">Author: 張富陽 &nbsp;|&nbsp; Student ID: 1140427</div>
+  </div>
+</header>
+
 <main>
-<section id="temporal"><h2>1. Using Temporal Correlation</h2><p>Video contains repeated visual information across neighboring frames. Temporal filtering can estimate one pixel from similar pixels at corresponding positions, but moving objects require motion compensation to avoid blur, smearing, or ghosting.</p></section>
-<section id="methods"><h2>2. Spatial-Temporal Processing</h2><table><thead><tr><th>Approach</th><th>Processing scope</th><th>Main benefit or risk</th></tr></thead><tbody><tr><td>Frame-wise filtering</td><td>Individual frames</td><td>Simple, but can produce flicker</td></tr><tr><td>Motion estimation</td><td>Neighboring frames</td><td>Aligns moving details; inaccurate flow can create ghosts</td></tr><tr><td>Optical-flow networks</td><td>Multiple frames</td><td>Learned alignment; may hallucinate under occlusion</td></tr><tr><td>Spatiotemporal networks</td><td>Image and time dimensions</td><td>Joint noise reduction and detail recovery</td></tr></tbody></table></section>
-<section id="consistency"><h2>3. Preserving Temporal Consistency</h2><p>Restoration should maintain stable colors and textures across frames. Evaluation should include temporal flicker, motion discontinuity, and frame-to-frame consistency in addition to standard per-frame PSNR or SSIM.</p><p>Continue to <a href="section-6.html">Section 6: Restoration Quality and Applications</a>.</p></section>
+  <!-- Original Explanation + Contextual Links -->
+  <section id="temporal">
+    <h2>1. Using Temporal Correlation</h2>
+    <p>
+      Unlike static photographs, digital video contains repeated visual information across neighboring frames over time. While single-image filters introduced in <a href="section-2.html">Section 2 (Traditional Image Denoising)</a> remove grain within individual pictures, applying them frame by frame often causes noticeable <strong>temporal flickering</strong> because random sensor noise changes independently in every frame.
+    </p>
+    <p>
+      To overcome this, temporal filtering estimates a target pixel by aggregating similar pixels across adjacent frames (<em>t&minus;1</em>, <em>t</em>, and <em>t+1</em>). However, because cameras and objects move, modern pipelines must first apply <strong>motion estimation and compensation (MEMC)</strong> or optical flow alignment to avoid motion blur, smearing, or ghosting. Building on the neural architectures covered in <a href="section-3.html">Section 3 (AI-Based Image Restoration)</a>, deep video restoration networks jointly extract spatial features and propagate aligned temporal information across frames.
+    </p>
+  </section>
+
+  <!-- Student-Created Illustration -->
+  <section id="diagram">
+    <h2>2. Multi-Frame Restoration Pipeline Diagram</h2>
+    <div class="figure-box">
+      <svg viewBox="0 0 860 265" width="100%" height="auto" role="img" aria-label="Multi-Frame Temporal Alignment and Video Denoising Pipeline">
+        <defs>
+          <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155" />
+          </marker>
+        </defs>
+        <rect x="20" y="20" width="135" height="55" rx="8" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"/>
+        <text x="87" y="44" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">Frame t&minus;1</text>
+        <text x="87" y="62" text-anchor="middle" font-size="11" fill="#475569">Previous Noisy Frame</text>
+
+        <rect x="20" y="102" width="135" height="55" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+        <text x="87" y="126" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e3a8a">Frame t (Target)</text>
+        <text x="87" y="144" text-anchor="middle" font-size="11" fill="#1d4ed8">Current Noisy Frame</text>
+
+        <rect x="20" y="184" width="135" height="55" rx="8" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"/>
+        <text x="87" y="208" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">Frame t+1</text>
+        <text x="87" y="226" text-anchor="middle" font-size="11" fill="#475569">Next Noisy Frame</text>
+
+        <line x1="155" y1="48" x2="225" y2="112" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+        <line x1="155" y1="130" x2="225" y2="130" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+        <line x1="155" y1="212" x2="225" y2="148" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+        <rect x="235" y="78" width="180" height="104" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+        <text x="325" y="110" text-anchor="middle" font-size="13" font-weight="bold" fill="#92400e">Temporal Alignment</text>
+        <text x="325" y="132" text-anchor="middle" font-size="11" fill="#78350f">Motion Estimation / Optical Flow</text>
+        <text x="325" y="152" text-anchor="middle" font-size="11" fill="#78350f">(Aligns moving objects)</text>
+
+        <line x1="415" y1="130" x2="465" y2="130" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+        <rect x="475" y="78" width="190" height="104" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="1.8"/>
+        <text x="570" y="110" text-anchor="middle" font-size="13" font-weight="bold" fill="#14532d">Spatio-Temporal Fusion</text>
+        <text x="570" y="132" text-anchor="middle" font-size="11" fill="#166534">3D Filtering / Neural Network</text>
+        <text x="570" y="152" text-anchor="middle" font-size="11" fill="#166534">(Suppresses noise, keeps detail)</text>
+
+        <line x1="665" y1="130" x2="710" y2="130" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+        <rect x="720" y="92" width="120" height="76" rx="10" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="1.8"/>
+        <text x="780" y="125" text-anchor="middle" font-size="13" font-weight="bold" fill="#ffffff">Restored</text>
+        <text x="780" y="145" text-anchor="middle" font-size="12" fill="#dbeafe">Frame t</text>
+      </svg>
+      <p class="figure-caption">
+        <strong>Figure 1:</strong> Spatio-Temporal Video Denoising and Restoration Pipeline.
+        <em>Source &amp; Credit:</em> Self-drawn SVG conceptual diagram by 張富陽 (1140427), adapted from multi-frame video restoration workflows in Tassano et al. (2020) and Chan et al. (2021).
+      </p>
+    </div>
+  </section>
+
+  <!-- Structured Synthesis -->
+  <section id="methods">
+    <h2>3. Spatial-Temporal Processing Comparison</h2>
+    <p>The table below compares major video denoising and restoration approaches across processing scope, strengths, and failure risks (Dabov et al., 2007; Tassano et al., 2020):</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Approach</th>
+          <th>Representative Methods</th>
+          <th>Processing Scope</th>
+          <th>Main Benefit or Risk</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Frame-wise filtering</strong></td>
+          <td>2D Gaussian, Bilateral Filter</td>
+          <td>Individual frames</td>
+          <td>Simple and fast, but ignores temporal correlation and often produces flicker.</td>
+        </tr>
+        <tr>
+          <td><strong>Motion estimation</strong></td>
+          <td>VBM3D, Block-Matching MCTF</td>
+          <td>Neighboring frames</td>
+          <td>Aligns moving details without training data; inaccurate flow under fast motion can create ghosts.</td>
+        </tr>
+        <tr>
+          <td><strong>Optical-flow networks</strong></td>
+          <td>BasicVSR, EDVR</td>
+          <td>Multiple frames</td>
+          <td>Learned sub-pixel alignment with high detail recovery; may hallucinate or blur under heavy occlusion.</td>
+        </tr>
+        <tr>
+          <td><strong>Spatiotemporal networks</strong></td>
+          <td>FastDVDnet (Two-stage U-Net)</td>
+          <td>Image and time dimensions</td>
+          <td>Joint noise reduction and detail recovery without explicit optical flow overhead; requires GPU compute.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Real-World Applications -->
+  <section id="applications">
+    <h2>4. Real-World Applications</h2>
+    <h3>Case 1: Low-Light Surveillance and Dashcam Video Enhancement</h3>
+    <p>
+      Nighttime security cameras and automotive dashcams operate at high ISO gain, creating heavy sensor grain that obscures license plates and pedestrian edges. Modern camera Image Signal Processors (ISPs) apply hardware-accelerated <strong>3D Noise Reduction (3DNR)</strong>, blending temporal averaging for static backgrounds with motion-adaptive spatial filtering so moving vehicles stay sharp without motion trails (NVIDIA, 2023).
+    </p>
+    <h3>Case 2: Archival Film and Classic Cinema Restoration</h3>
+    <p>
+      Historical film reels suffer from chemical grain, scratches, dust, and brightness flicker. Restoration pipelines apply recurrent video restoration networks—such as <strong>BasicVSR</strong>—to propagate clean textures from undamaged adjacent frames into degraded frames, remastering classic cinema into clean high-definition digital archives (Chan et al., 2021).
+    </p>
+  </section>
+
+  <!-- Preserving Temporal Consistency + Link to Section 6 -->
+  <section id="consistency">
+    <h2>5. Preserving Temporal Consistency</h2>
+    <p>
+      Effective video restoration must maintain stable colors, brightness, and fine textures across consecutive frames. As detailed further in <a href="section-6.html">Section 6 (Restoration Quality and Applications)</a>, evaluating restored video requires measuring temporal flicker, motion discontinuity, and frame-to-frame consistency alongside standard per-frame PSNR or SSIM metrics.
+    </p>
+  </section>
+
+  <!-- Annotated Resources (5 credible items) -->
+  <section id="resources">
+    <h2>6. Annotated Resources</h2>
+
+    <div class="resource-item">
+      <p><strong>1. FastDVDnet: Towards Real-Time Deep Video Denoising Without Explicit Motion Estimation</strong></p>
+      <p><strong>Author / Organization:</strong> Matias Tassano, Julie Delon, Thomas Veit (IEEE/CVF CVPR, 2020) &mdash; Peer-Reviewed Conference Paper</p>
+      <p><strong>Link / DOI:</strong> <a href="https://doi.org/10.1109/CVPR42600.2020.00143" target="_blank" rel="noopener">https://doi.org/10.1109/CVPR42600.2020.00143</a></p>
+      <p><strong>Concept Supported:</strong> Spatiotemporal deep video denoising and reducing temporal flicker without explicit optical flow.</p>
+      <p><strong>Why Read It:</strong> Explains clearly how cascaded multi-frame U-Nets handle object motion implicitly while achieving practical runtime speed.</p>
+    </div>
+
+    <div class="resource-item">
+      <p><strong>2. BasicVSR: The Search for Essential Components in Video Super-Resolution and Beyond</strong></p>
+      <p><strong>Author / Organization:</strong> Kelvin C. K. Chan, Xintao Wang, Ke Yu, Chao Dong, Chen Change Loy (IEEE/CVF CVPR, 2021) &mdash; Peer-Reviewed Conference Paper</p>
+      <p><strong>Link / DOI:</strong> <a href="https://doi.org/10.1109/CVPR46437.2021.00491" target="_blank" rel="noopener">https://doi.org/10.1109/CVPR46437.2021.00491</a></p>
+      <p><strong>Concept Supported:</strong> Optical-flow alignment, bidirectional temporal propagation, and video restoration pipelines.</p>
+      <p><strong>Why Read It:</strong> Breaks neural video restoration down into four modular components (propagation, alignment, aggregation, upsampling) that are easy to follow.</p>
+    </div>
+
+    <div class="resource-item">
+      <p><strong>3. Video Denoising by Sparse 3D Transform-Domain Collaborative Filtering (VBM3D)</strong></p>
+      <p><strong>Author / Organization:</strong> Kostadin Dabov, Alessandro Foi, Karen Egiazarian (EUSIPCO / IEEE, 2007) &mdash; Technical Paper</p>
+      <p><strong>Link:</strong> <a href="https://ieeexplore.ieee.org/document/7098785" target="_blank" rel="noopener">https://ieeexplore.ieee.org/document/7098785</a></p>
+      <p><strong>Concept Supported:</strong> Traditional motion-compensated block matching and 3D collaborative filtering.</p>
+      <p><strong>Why Read It:</strong> Serves as the classic signal-processing benchmark for comparing non-AI video denoisers against modern neural models.</p>
+    </div>
+
+    <div class="resource-item">
+      <p><strong>4. OpenCV Documentation: Image and Video Denoising (fastNlMeansDenoisingMulti)</strong></p>
+      <p><strong>Author / Organization:</strong> OpenCV Development Team (Technical Documentation, Ongoing)</p>
+      <p><strong>Link:</strong> <a href="https://docs.opencv.org/4.x/d5/d69/tutorial_py_non_local_means.html" target="_blank" rel="noopener">https://docs.opencv.org/4.x/d5/d69/tutorial_py_non_local_means.html</a></p>
+      <p><strong>Concept Supported:</strong> Practical multi-frame temporal window denoising.</p>
+      <p><strong>Why Read It:</strong> Provides clear intuition and visual examples showing why averaging across a temporal window outperforms single-frame filtering.</p>
+    </div>
+
+    <div class="resource-item">
+      <p><strong>5. NVIDIA Video Effects SDK: Video Noise Removal Technical Overview</strong></p>
+      <p><strong>Author / Organization:</strong> NVIDIA Corporation (Industry Technical Documentation, 2023)</p>
+      <p><strong>Link:</strong> <a href="https://docs.nvidia.com/deeplearning/maxine/vfx-sdk-system-guide/index.html" target="_blank" rel="noopener">https://docs.nvidia.com/deeplearning/maxine/vfx-sdk-system-guide/index.html</a></p>
+      <p><strong>Concept Supported:</strong> Real-time GPU-accelerated temporal noise reduction in low-light cameras and streaming.</p>
+      <p><strong>Why Read It:</strong> Connects academic algorithms to production hardware deployment in everyday video calls and surveillance systems.</p>
+    </div>
+  </section>
+
+  <!-- Learning Reflection -->
+  <section id="reflection">
+    <h2>7. Learning Reflection</h2>
+    <p>
+      Working on this section showed me that temporal consistency is the core challenge separating video restoration from static image denoising. A common misconception is that cleaning a noisy video simply means applying a strong photo denoiser to each frame independently. In practice, ignoring inter-frame motion causes distracting background flicker. At the same time, multi-frame methods have clear limitations: when fast movement or sudden occlusions occur, optical flow estimation can fail and leave ghosting artifacts. From Tassano et al. (CVPR 2020), I verified that multi-frame spatiotemporal networks like FastDVDnet outperform single-frame denoisers in both objective PSNR scores and temporal stability, confirming why cross-frame information is essential for video restoration.
+    </p>
+  </section>
+
+  <!-- AI and Source Use Statement -->
+  <section id="ai-statement">
+    <h2>8. AI and Source Use Statement</h2>
+    <p>
+      <strong>AI Tools Used:</strong> Gemini was used to organize the section structure, refine English technical explanations, and generate the self-drawn SVG conceptual diagram code while preserving the team template layout.
+    </p>
+    <p>
+      <strong>Verification:</strong> All technical concepts, algorithm names (VBM3D, FastDVDnet, BasicVSR), publication details (CVPR, IEEE), and application cases were verified against the peer-reviewed papers and official technical documentation cited in Section 6.
+    </p>
+  </section>
 </main>
-<footer>&copy; Multimedia Learning Hub &ndash; Topic #2</footer>
+
+<footer>
+  &copy; Multimedia Learning Hub &ndash; Topic #2 | Section 5 by 張富陽 (1140427)
+</footer>
 </body>
 </html>

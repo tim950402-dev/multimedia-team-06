@@ -413,22 +413,81 @@
       </ul>
     </section>
 
-    <!-- Section 4 Placeholder -->
+    <!-- Section 4 Complete (Authored by 黃柏鈞, 1140450) -->
     <section id="sec4">
       <h2>
-        <span>Section 4: Audio Noise Reduction</span>
+        <span>Section 4: Audio Noise Reduction &mdash; 黃柏鈞 (1140450)</span>
         <a href="section-4.html" class="sec-link">Go to Section 4 &rarr;</a>
       </h2>
       <ul class="resource-list">
-        <li class="resource-item placeholder">
-          <div class="resource-title">[組員 4 請貼上 5 筆附註資源 — 建議含譜減法 / Wiener 濾波或語音增強文獻]</div>
-          <div class="resource-meta">
-            <strong>Author/Org:</strong> [作者或機構] &nbsp;|&nbsp;
-            <strong>Type &amp; Year:</strong> [類型與年份] &nbsp;|&nbsp;
-            <strong>DOI / URL:</strong> 尚未提供
+        <li class="resource-item">
+          <div class="resource-title">
+            1. Suppression of Acoustic Noise in Speech Using Spectral Subtraction
+            <span class="badge">Journal Paper</span>
           </div>
-          <p><strong>Concept Supported:</strong> [此資源支持的具體概念]</p>
-          <p><strong>Why Open It:</strong> [推薦學習者點開閱讀的理由]</p>
+          <div class="resource-meta">
+            <strong>Author/Org:</strong> Steven F. Boll (<em>IEEE Transactions on Acoustics, Speech, and Signal Processing</em>) &nbsp;|&nbsp;
+            <strong>Type &amp; Year:</strong> Peer-Reviewed Scientific Publication (1979) &nbsp;|&nbsp;
+            <strong>DOI / URL:</strong> <a href="https://doi.org/10.1109/TASSP.1979.1163209" target="_blank" rel="noopener">https://doi.org/10.1109/TASSP.1979.1163209</a>
+          </div>
+          <p><strong>Concept Supported:</strong> Classical STFT-based spectral subtraction for stationary background noise.</p>
+          <p><strong>Why Open It:</strong> Derives how noise spectra are estimated during speech pauses and explains the core trade-off between noise suppression and residual distortion.</p>
+        </li>
+
+        <li class="resource-item">
+          <div class="resource-title">
+            2. Combined Spectral Subtraction and Wiener Filter
+            <span class="badge">Conference Paper</span>
+          </div>
+          <div class="resource-meta">
+            <strong>Author/Org:</strong> D. Berkani (<em>ISCCSP / EURASIP</em>) &nbsp;|&nbsp;
+            <strong>Type &amp; Year:</strong> Peer-Reviewed Conference Paper (2006) &nbsp;|&nbsp;
+            <strong>DOI / URL:</strong> <a href="https://www.eurasip.org/Proceedings/Ext/ISCCSP2006/defevent/papers/cr1078.pdf" target="_blank" rel="noopener">https://www.eurasip.org/Proceedings/Ext/ISCCSP2006/defevent/papers/cr1078.pdf</a>
+          </div>
+          <p><strong>Concept Supported:</strong> Combining spectral subtraction with Wiener gain smoothing to suppress musical noise.</p>
+          <p><strong>Why Open It:</strong> Directly compares spectral subtraction and Wiener filtering, helping learners understand why hybrid frequency-domain gains sound more natural.</p>
+        </li>
+
+        <li class="resource-item">
+          <div class="resource-title">
+            3. A Hybrid DSP/Deep Learning Approach to Real-Time Full-Band Speech Enhancement (RNNoise)
+            <span class="badge">Technical Paper</span>
+          </div>
+          <div class="resource-meta">
+            <strong>Author/Org:</strong> Jean-Marc Valin (<em>IEEE MMSP / arXiv:1709.08243</em>) &nbsp;|&nbsp;
+            <strong>Type &amp; Year:</strong> Technical Paper (2018) &nbsp;|&nbsp;
+            <strong>DOI / URL:</strong> <a href="https://arxiv.org/abs/1709.08243" target="_blank" rel="noopener">https://arxiv.org/abs/1709.08243</a>
+          </div>
+          <p><strong>Concept Supported:</strong> Bridging classical pitch/band filtering with modern real-time neural speech enhancement.</p>
+          <p><strong>Why Open It:</strong> Demonstrates how classical signal processing concepts (Bark-scale frequency bands and gain filtering) remain essential in modern real-time audio tools.</p>
+        </li>
+
+        <li class="resource-item">
+          <div class="resource-title">
+            4. Perceptual Objective Listening Quality Prediction (POLQA)
+            <span class="badge">Technical Standard</span>
+          </div>
+          <div class="resource-meta">
+            <strong>Author/Org:</strong> International Telecommunication Union (ITU-T Recommendation P.863) &nbsp;|&nbsp;
+            <strong>Type &amp; Year:</strong> Authoritative Technical Standard (2018) &nbsp;|&nbsp;
+            <strong>DOI / URL:</strong> <a href="https://www.itu.int/rec/T-REC-P.863" target="_blank" rel="noopener">https://www.itu.int/rec/T-REC-P.863</a>
+          </div>
+          <p><strong>Concept Supported:</strong> Standardized speech quality evaluation after noise reduction and transmission.</p>
+          <p><strong>Why Open It:</strong> Provides an authoritative telecommunications standard showing how enhanced speech quality is benchmarked in real communication networks.</p>
+        </li>
+
+        <li class="resource-item">
+          <div class="resource-title">
+            5. RNNoise: Learning Noise Suppression Interactive Demo
+            <span class="badge">Interactive Demo</span>
+          </div>
+          <div class="resource-meta">
+            <strong>Author/Org:</strong> Xiph.Org Foundation (Jean-Marc Valin) &nbsp;|&nbsp;
+            <strong>Type &amp; Year:</strong> Interactive Technical Demo &amp; Documentation (2018&ndash;present) &nbsp;|&nbsp;
+            <strong>DOI / URL:</strong> <a href="https://jmvalin.ca/demo/rnnoise/" target="_blank" rel="noopener">https://jmvalin.ca/demo/rnnoise/</a>
+          </div>
+          <p><strong>Concept Supported:</strong> Audible comparison of noisy speech versus real-time spectral band noise suppression.</p>
+          <p><strong>Why Open It:</strong> Allows learners to listen directly to before-and-after audio samples and inspect how spectral band gains behave on real noisy recordings.</p>
         </li>
       </ul>
     </section>
@@ -442,7 +501,7 @@
       <ul class="resource-list">
         <li class="resource-item">
           <div class="resource-title">
-            1. FastDVDnet: Towards Real-Time Deep Video Denoising Without Explicit Motion Estimation
+1. FastDVDnet: Towards Real-Time Deep Video Denoising Without Explicit Motion Estimation
             <span class="badge">Conference Paper</span>
           </div>
           <div class="resource-meta">
@@ -456,7 +515,7 @@
 
         <li class="resource-item">
           <div class="resource-title">
-            2. BasicVSR: The Search for Essential Components in Video Super-Resolution and Beyond
+2. BasicVSR: The Search for Essential Components in Video Super-Resolution and Beyond
             <span class="badge">Conference Paper</span>
           </div>
           <div class="resource-meta">
@@ -470,7 +529,7 @@
 
         <li class="resource-item">
           <div class="resource-title">
-            3. Video Denoising by Sparse 3D Transform-Domain Collaborative Filtering (VBM3D)
+3. Video Denoising by Sparse 3D Transform-Domain Collaborative Filtering (VBM3D)
             <span class="badge">Technical Paper</span>
           </div>
           <div class="resource-meta">
@@ -484,7 +543,7 @@
 
         <li class="resource-item">
           <div class="resource-title">
-            4. OpenCV Documentation: Image and Video Denoising (fastNlMeansDenoisingMulti)
+4. OpenCV Documentation: Image and Video Denoising (fastNlMeansDenoisingMulti)
             <span class="badge">Documentation</span>
           </div>
           <div class="resource-meta">
@@ -498,7 +557,7 @@
 
         <li class="resource-item">
           <div class="resource-title">
-            5. NVIDIA Video Effects SDK: Video Noise Removal Technical Overview
+5. NVIDIA Video Effects SDK: Video Noise Removal Technical Overview
             <span class="badge">Technical Guide</span>
           </div>
           <div class="resource-meta">
